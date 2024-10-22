@@ -10,7 +10,7 @@ Quick start guide
 
 Create your local copy of my git repository:
 ```
-git clone https://github.com/kambarg/42ad_libft.git
+git clone https://github.com/kambarg/push_swap.git
 ```
 Get updates from the github to your local copy if there are any:
 ```
