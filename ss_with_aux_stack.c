@@ -28,6 +28,14 @@ int peek(int stack[], int top) {
     return stack[top];
 }
 
+// Function to print the stack
+void print_stack(int stack[], int top) {
+    for (int i = top; i >= 0; i--) {
+        printf("%d ", stack[i]);
+    }
+    printf("\n");
+}
+
 // Function to sort the stack using an auxiliary stack
 void sort_stack(int stack[], int *top) {
     int aux_stack[MAX];
@@ -51,14 +59,6 @@ void sort_stack(int stack[], int *top) {
     while (!is_empty(aux_top)) {
         push(stack, top, pop(aux_stack, &aux_top));
     }
-}
-
-// Function to print the stack
-void print_stack(int stack[], int top) {
-    for (int i = top; i >= 0; i--) {
-        printf("%d ", stack[i]);
-    }
-    printf("\n");
 }
 
 int main() {
