@@ -7,6 +7,6 @@
 
 # include "libft/libft.h"  // Relative path to libft.h
 
-void printList(t_list *head);
+void print_list(t_list *head);
 
 #endif
