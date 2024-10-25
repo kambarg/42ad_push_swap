@@ -1,31 +1,34 @@
 #include <stdio.h>
 #include "push_swap.h"
 
-// add input args to the linked list
-t_list	*input_list(int size, char	*ints[])
+// Function to print the linked list
+void printList(t_list *head) 
 {
-	t_list	*fl;
-	t_list	*tmpl;
-
-	while (size > 0)
-	{
-		tmpl = lstnew(ints[size]);
-		size--;
-		lstadd_back(&fl, tmpl);
-	}
-	return(fl);
+    t_list *temp;
+	
+	temp = head;
+    while (temp != NULL) {
+        printf("%s -> ", temp->content);
+        temp = temp->next;
+    }
+    printf("NULL\n");
 }
 
-void push_swap(int argc, char *argv[])
+int main (int argc, char *argv[])
 {
 	t_list	*a;
+	t_list	*head;
+	long size;
 
-	a = input_list(argc, argv);
-
-	while (argc > 0)
+	size = argc - 1;
+	head = NULL;
+	while (argc > 1)
 	{
-		printf("%p \n", a->content);
-		a = a->next;
+		a = ft_lstnew(argv[argc - 1]); //starting from the last input param =>
+		ft_lstadd_front(&head, a);    // => adding to the front of the list
 		argc--;
 	}
+
+	printf("Linked list: ");
+    printList(head);
 }
