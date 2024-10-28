@@ -49,7 +49,7 @@ t_list *fill_loop(unsigned long size, char *nums[])
 }
 
 //Function to print the linked loop
-void print_loop(t_list *head, unsigned long size) 
+void print_loop(unsigned long size, t_list *head) 
 {
     t_list *temp;
 	
@@ -64,7 +64,7 @@ void print_loop(t_list *head, unsigned long size)
 }
 
 
-int main (int argc, char *argv[])
+int main(int argc, char *argv[])
 {
 	t_list	*a;
 	t_list	*b;
@@ -76,5 +76,9 @@ int main (int argc, char *argv[])
 
 	b = fill_loop((argc - 1), argv);
 	printf("Linked loop: ");
-	print_loop(b, (argc - 1));
+	print_loop((argc - 1), b);
+
+	a = swap2top(a);
+	printf("Swap2top list: ");
+	print_list(a);
 }
