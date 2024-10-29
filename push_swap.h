@@ -7,5 +7,9 @@
 
 # include "libft/libft.h"  // Relative path to libft.h
 
-t_list	*swap2top(t_list *a);
+t_list	*fill_loop(unsigned long size, char *nums[]);
+void	print_loop(unsigned long size, t_list *head);
+t_list	*swap2top_loop(t_list *a);
+t_list	*rotate_loop(t_list *a);
+t_list	*revrotate_loop(t_list *a);
 #endif
