@@ -26,6 +26,7 @@ void print_loop(unsigned long size, t_list *head)
 	
 	temp = head;
     while (size > 0) // while (size >= 0) will print in endless loop
+	//while (temp->next != head)
 	{
         printf("%s -> ", (char *)temp->content);
         temp = temp->next;
