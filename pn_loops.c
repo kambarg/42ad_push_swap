@@ -59,3 +59,20 @@ void print_pnloop(unsigned long size, pnl_list *head)
     }
     printf("loop\n");
 }
+
+// Swap the first 2 nodes at the top of loop (top == head)
+pnl_list *swap2top_pnloop(pnl_list *a)
+{
+	pnl_list	*tmp;
+	
+	if (a == NULL || a->next == NULL)
+		return(a);
+	tmp = a->next;
+	a->next = tmp->next;
+	(tmp->next)->prev = a;
+	tmp->next = a;
+	tmp->prev = a->prev;
+	(a->prev)->next = tmp;
+	a->prev = tmp;
+	return (tmp);
+}

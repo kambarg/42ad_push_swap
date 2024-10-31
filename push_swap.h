@@ -14,9 +14,9 @@ typedef struct l_list
 	struct l_list	*next;
 }	pnl_list;
 
-pnl_list *fill_pnloop(unsigned long size, char *nums[]);
-void print_pnloop(unsigned long size, pnl_list *head);
-
+pnl_list	*fill_pnloop(unsigned long size, char *nums[]);
+void		print_pnloop(unsigned long size, pnl_list *head);
+pnl_list	*swap2top_pnloop(pnl_list *a);
 
 // t_list	*fill_loop(unsigned long size, char *nums[]);
 // void	print_loop(unsigned long size, t_list *head);

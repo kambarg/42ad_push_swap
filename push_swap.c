@@ -13,9 +13,9 @@ void push_swap(unsigned long count, char *params[])
 	printf("Linked loop: ");
 	print_pnloop(count, a);
 
-	// b = swap2top_loop(a);
-	// printf("Swap2top: ");
-	// print_loop(count, b);
+	b = swap2top_pnloop(a);
+	printf("Swap2top: ");
+	print_pnloop(count, b);
 
 	// b = rotate_loop(a);
 	// printf("Rotate: ");
