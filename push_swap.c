@@ -4,26 +4,26 @@
 //if count == 0 return 1, else there are input params
 void push_swap(unsigned long count, char *params[])
 {
-	t_list	*a;
-	t_list	*b;
+	pnl_list	*a;
+	pnl_list	*b;
 
 	if (count == 0)
 		exit(0);	
-	a = fill_loop(count, params);
+	a = fill_pnloop(count, params);
 	printf("Linked loop: ");
-	print_loop(count, a);
+	print_pnloop(count, a);
 
-	b = swap2top_loop(a);
-	printf("Swap2top: ");
-	print_loop(count, b);
+	// b = swap2top_loop(a);
+	// printf("Swap2top: ");
+	// print_loop(count, b);
 
-	b = rotate_loop(a);
-	printf("Rotate: ");
-	print_loop(count, b);
+	// b = rotate_loop(a);
+	// printf("Rotate: ");
+	// print_loop(count, b);
 
-	b = revrotate_loop(a);
-	printf("Reverse rotate: ");
-	print_loop(count, b);
+	// b = revrotate_loop(a);
+	// printf("Reverse rotate: ");
+	// print_loop(count, b);
 }
 
 // argc=0 undefined behavior, no input params provided
@@ -37,7 +37,7 @@ int main(int argc, char *argv[])
 	{
 		push_swap(argc - 1, argv);
 	}
-	return (1);
+	return (0);
 }
 
 
