@@ -76,3 +76,15 @@ pnl_list *swap2top_pnloop(pnl_list *a)
 	a->prev = tmp;
 	return (tmp);
 }
+
+// Rotate all nodes by one, the first node becomes the last one
+pnl_list *rotate_pnloop(pnl_list *a)
+{
+	return (a->next);
+}
+
+// Reverse rotate all nodes by one, the last node becomes the first one
+pnl_list *revrotate_pnloop(pnl_list *a)
+{
+	return (a->prev);
+}

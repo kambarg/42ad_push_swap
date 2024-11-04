@@ -1,29 +1,30 @@
 #include <stdio.h>
 #include "push_swap.h"
 
-//if count == 0 return 1, else there are input params
+//if count == 0, the program must not display anything and give the prompt back
 void push_swap(unsigned long count, char *params[])
 {
 	pnl_list	*a;
 	pnl_list	*b;
+	pnl_list	*head;
 
 	if (count == 0)
 		exit(0);	
 	a = fill_pnloop(count, params);
-	printf("Linked loop: ");
+	printf("Linked loop a: ");
 	print_pnloop(count, a);
 
-	b = swap2top_pnloop(a);
-	printf("Swap2top: ");
+	head = swap2top_pnloop(a);
+	printf("Swap2top head: ");
+	print_pnloop(count, head);
+
+	b = rotate_pnloop(head);
+	printf("Rotate: ");
 	print_pnloop(count, b);
 
-	// b = rotate_loop(a);
-	// printf("Rotate: ");
-	// print_loop(count, b);
-
-	// b = revrotate_loop(a);
-	// printf("Reverse rotate: ");
-	// print_loop(count, b);
+	b = revrotate_pnloop(head);
+	printf("Reverse rotate: ");
+	print_pnloop(count, b);
 }
 
 // argc=0 undefined behavior, no input params provided
