@@ -16,9 +16,20 @@ void push_swap(unsigned long count, char *params[])
 
 	printf("\nPush a to b\n");
 	b = NULL;
-	pusha2b_pnloop(a, b);
-	pusha2b_pnloop(a, b);
-		
+	push2b_pnloop(&a, &b);
+	print_pnloop(a);
+	print_pnloop(b);
+
+	printf("\nPush a to b\n");
+	push2b_pnloop(&a, &b);
+	print_pnloop(a);
+	print_pnloop(b);
+
+	printf("\nPush a to b\n");
+	push2b_pnloop(&a, &b);
+	print_pnloop(a);
+	print_pnloop(b);
+			
 	//head = swap2top_pnloop(a);
 	//printf("Swap2top head: ");
 	//print_pnloop(head);

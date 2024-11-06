@@ -19,6 +19,6 @@ void		print_pnloop(pnl_list *head);
 pnl_list	*swap2top_pnloop(pnl_list *a);
 pnl_list	*rotate_pnloop(pnl_list *a);
 pnl_list	*revrotate_pnloop(pnl_list *a);
-void		pusha2b_pnloop(pnl_list *a, pnl_list *b);
+void		push2b_pnloop(pnl_list **a, pnl_list **b);
 
 #endif
