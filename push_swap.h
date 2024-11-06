@@ -15,9 +15,10 @@ typedef struct l_list
 }	pnl_list;
 
 pnl_list	*fill_pnloop(unsigned long size, char *nums[]);
-void		print_pnloop(unsigned long size, pnl_list *head);
+void		print_pnloop(pnl_list *head);
 pnl_list	*swap2top_pnloop(pnl_list *a);
 pnl_list	*rotate_pnloop(pnl_list *a);
-pnl_list *revrotate_pnloop(pnl_list *a);
+pnl_list	*revrotate_pnloop(pnl_list *a);
+void		pusha2b_pnloop(pnl_list *a, pnl_list *b);
 
 #endif

@@ -12,19 +12,23 @@ void push_swap(unsigned long count, char *params[])
 		exit(0);	
 	a = fill_pnloop(count, params);
 	printf("Linked loop a: ");
-	print_pnloop(count, a);
+	print_pnloop(a);
 
-	head = swap2top_pnloop(a);
-	printf("Swap2top head: ");
-	print_pnloop(count, head);
+	printf("\nPush a to b\n");
+	b = NULL;
+	pusha2b_pnloop(a, b);
+	pusha2b_pnloop(a, b);
+		
+	//head = swap2top_pnloop(a);
+	//printf("Swap2top head: ");
+	//print_pnloop(head);
+	//b = rotate_pnloop(head);
+	//printf("Rotate: ");
+	//print_pnloop(b);
 
-	b = rotate_pnloop(head);
-	printf("Rotate: ");
-	print_pnloop(count, b);
-
-	b = revrotate_pnloop(head);
-	printf("Reverse rotate: ");
-	print_pnloop(count, b);
+	//b = revrotate_pnloop(head);
+	//printf("Reverse rotate: ");
+	//print_pnloop(count, b);
 }
 
 // argc=0 undefined behavior, no input params provided

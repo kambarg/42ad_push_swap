@@ -46,17 +46,20 @@ pnl_list *fill_pnloop(unsigned long size, char *nums[])
 }
 
 //Print pn_loop
-void print_pnloop(unsigned long size, pnl_list *head) 
+void print_pnloop(pnl_list *head) 
 {
     pnl_list *temp;
 	
 	temp = head;
-    while (size > 0) // while (size >= 0) will print in endless loop
+	//if (temp == head && temp->next == NULL)
+	//	printf("%s -> ", (char *)temp->content);
+	while (temp->next != head)
 	{
         printf("%s -> ", (char *)temp->content);
         temp = temp->next;
-		size --;
     }
+	printf("%s -> ", (char *)temp->content);
+	
     printf("loop\n");
 }
 
@@ -87,4 +90,36 @@ pnl_list *rotate_pnloop(pnl_list *a)
 pnl_list *revrotate_pnloop(pnl_list *a)
 {
 	return (a->prev);
+}
+
+// Take first element at the top of a and put it at the top of b.
+// Do nothing if a is empty.
+void pusha2b_pnloop(pnl_list *a, pnl_list *b)
+{
+	pnl_list	*tmp;
+
+	if (b == NULL)
+	{
+		b = pnl_new(a->content);
+		(a->next)->prev = a->prev;
+		(a->prev)->next = a->next;
+		a = a->next;
+	}
+	else
+	{
+		(a->next)->prev = a->prev;
+		(a->prev)->next = a->next;
+		tmp = b;
+		b = a;
+		a = a->next;
+		b->next = tmp;
+		tmp->prev = b;
+		b->prev = tmp->prev;
+		(tmp->prev)->next = b;
+	}
+	printf("Loop a: ");
+	print_pnloop(a);
+	//printf("Loop b: %s\n", b->content);
+	//printf("Loop b: ");
+	//print_pnloop(b);
 }
