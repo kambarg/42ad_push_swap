@@ -105,14 +105,20 @@ void push2b_pnloop(pnl_list **a, pnl_list **b)
 	if (*b == NULL)
 	{
 		*b = pnl_new((*a)->content);
-		((*a)->next)->prev = (*a)->prev;
-		((*a)->prev)->next = (*a)->next;
+		if ((*a)->next != NULL)
+		{
+			((*a)->next)->prev = (*a)->prev;
+			((*a)->prev)->next = (*a)->next;
+		}
 		*a = (*a)->next;
 	}
 	else
 	{
-		((*a)->next)->prev = (*a)->prev;
-		((*a)->prev)->next = (*a)->next;
+		if ((*a)->next != NULL)
+		{
+			((*a)->next)->prev = (*a)->prev;
+			((*a)->prev)->next = (*a)->next;
+		}
 		tmp = *b;
 		*b = *a;
 		*a = (*a)->next;
@@ -126,6 +132,7 @@ void push2b_pnloop(pnl_list **a, pnl_list **b)
 		{
 			(*b)->prev = tmp->prev;
 			(tmp->prev)->next = *b;
+			tmp->prev = *b;
 		}
 		// tmp->prev = *b;
 		// (*b)->prev = tmp;
