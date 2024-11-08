@@ -117,9 +117,19 @@ void push2b_pnloop(pnl_list **a, pnl_list **b)
 		*b = *a;
 		*a = (*a)->next;
 		(*b)->next = tmp;
-		tmp->prev = *b;
-		(*b)->prev = tmp;
-		tmp->next = *b;
+		if (tmp->prev == NULL)
+		{
+			(*b)->prev = tmp;
+			tmp->next = *b;
+		}
+		else
+		{
+			(*b)->prev = tmp->prev;
+			(tmp->prev)->next = *b;
+		}
+		// tmp->prev = *b;
+		// (*b)->prev = tmp;
+		// tmp->next = *b;
 	}
 	//printf("Loop a: ");
 	//print_pnloop(a);
