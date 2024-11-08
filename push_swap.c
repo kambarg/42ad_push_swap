@@ -13,9 +13,11 @@ void push_swap(unsigned long count, char *params[])
 	a = fill_pnloop(count, params);
 	printf("Linked loop a: ");
 	print_pnloop(a);
+	b = NULL;
+	printf("Linked loop b: ");
+	print_pnloop(b);
 
 	printf("\nPush a to b\n");
-	b = NULL;
 	push2b_pnloop(&a, &b);
 	print_pnloop(a);
 	print_pnloop(b);

@@ -44,19 +44,22 @@ void print_pnloop(pnl_list *head)
 	
 	if (head == NULL)
 		printf("nil\n");
-	temp = head;
-	if (temp == head && temp->next == NULL)
-		printf("%s -> ", (char *)temp->content);
 	else
 	{
-		while (temp->next != head)
-		{
+		temp = head;
+		if (temp == head && temp->next == NULL)
 			printf("%s -> ", (char *)temp->content);
-			temp = temp->next;
+		else
+		{
+			while (temp->next != head)
+			{
+				printf("%s -> ", (char *)temp->content);
+				temp = temp->next;
+			}
+			printf("%s -> ", (char *)temp->content);
 		}
-		printf("%s -> ", (char *)temp->content);
+	printf("loop\n");
 	}
-    printf("loop\n");
 }
 
 // Swap the first 2 nodes at the top of loop (top == head)
@@ -135,6 +138,6 @@ void push2b_pnloop(pnl_list **a, pnl_list **b)
 			tmp->prev = *b;
 		}
 	}
-	printf("ok\n");
-	print_pnloop(*b);
+	// printf("ok\n");
+	// print_pnloop(*b);
 }
