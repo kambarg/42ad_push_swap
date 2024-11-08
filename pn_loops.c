@@ -10,8 +10,8 @@ pnl_list	*pnl_new(void *content)
 	if (!n)
 		return (NULL);
 	n->content = content;
-	n->prev = NULL;
-	n->next = NULL;
+	n->prev = n;
+	n->next = n;
 	return (n);
 }
 
@@ -27,18 +27,10 @@ pnl_list *fill_pnloop(unsigned long size, char *nums[])
 		new = pnl_new(nums[size--]);
 		if (head != NULL)
 		{
-			if (head->prev == NULL)
-			{
-				new->prev = head;
-				head->next = new;
-			}
-			else
-			{
-				new->prev = head->prev;
-				(head->prev)->next = new;
-			}
-			head->prev = new;
+			new->prev = head->prev;
+			(head->prev)->next = new;
 			new->next = head;
+			head->prev = new;
 		}
 		head = new;
 	}
@@ -50,6 +42,8 @@ void print_pnloop(pnl_list *head)
 {
     pnl_list *temp;
 	
+	if (head == NULL)
+		printf("nil\n");
 	temp = head;
 	if (temp == head && temp->next == NULL)
 		printf("%s -> ", (char *)temp->content);
@@ -105,25 +99,31 @@ void push2b_pnloop(pnl_list **a, pnl_list **b)
 	if (*b == NULL)
 	{
 		*b = pnl_new((*a)->content);
-		if ((*a)->next != NULL)
+		if ((*a)->next == *a)
+			*a = NULL;
+		else
 		{
 			((*a)->next)->prev = (*a)->prev;
 			((*a)->prev)->next = (*a)->next;
-		}
-		*a = (*a)->next;
+			*a = (*a)->next;
+		}	
 	}
 	else
 	{
-		if ((*a)->next != NULL)
+		tmp = *b;
+		*b = *a;
+		if ((*a)->next == *a)
+		{
+			*a = NULL;
+		}
+		else
 		{
 			((*a)->next)->prev = (*a)->prev;
 			((*a)->prev)->next = (*a)->next;
+			*a = (*a)->next;
 		}
-		tmp = *b;
-		*b = *a;
-		*a = (*a)->next;
 		(*b)->next = tmp;
-		if (tmp->prev == NULL)
+		if (tmp->prev == tmp)
 		{
 			(*b)->prev = tmp;
 			tmp->next = *b;
@@ -134,12 +134,7 @@ void push2b_pnloop(pnl_list **a, pnl_list **b)
 			(tmp->prev)->next = *b;
 			tmp->prev = *b;
 		}
-		// tmp->prev = *b;
-		// (*b)->prev = tmp;
-		// tmp->next = *b;
 	}
-	//printf("Loop a: ");
-	//print_pnloop(a);
-	//printf("Loop b: ");
-	//print_pnloop(b);
+	printf("ok\n");
+	print_pnloop(*b);
 }
