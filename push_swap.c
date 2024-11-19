@@ -17,36 +17,15 @@ void push_swap(unsigned long count, char *params[])
 	printf("Linked loop b: ");
 	print_pnloop(b);
 
-	printf("\nPush a to b\n");
-	push2b_pnloop(&a, &b);
-	print_pnloop(a);
-	print_pnloop(b);
-
-	printf("\nPush a to b\n");
-	push2b_pnloop(&a, &b);
-	print_pnloop(a);
-	print_pnloop(b);
-
-	printf("\nPush a to b\n");
-	push2b_pnloop(&a, &b);
-	print_pnloop(a);
-	print_pnloop(b);
-
-	printf("\nPush a to b\n");
-	push2b_pnloop(&a, &b);
-	print_pnloop(a);
-	print_pnloop(b);
-
-	printf("\nPush a to b\n");
-	push2b_pnloop(&a, &b);
-	print_pnloop(a);
-	print_pnloop(b);
-
-	printf("\nPush a to b\n");
-	push2b_pnloop(&a, &b);
-	print_pnloop(a);
-	print_pnloop(b);
-			
+	while (count > 0)
+	{
+		printf("\nPush a to b node #%ld:\n", count);
+		pusha2b_pnloop(&a, &b);
+		print_pnloop(a);
+		print_pnloop(b);
+		count--;
+	}
+	
 	//head = swap2top_pnloop(a);
 	//printf("Swap2top head: ");
 	//print_pnloop(head);
@@ -59,6 +38,7 @@ void push_swap(unsigned long count, char *params[])
 	//print_pnloop(count, b);
 }
 
+// example: 2 3 1 5 6 8
 // argc=0 undefined behavior, no input params provided
 // argc=1 => argv[0]=program name
 // argc=2 => argv[0], argv[1]=first input param
@@ -72,5 +52,3 @@ int main(int argc, char *argv[])
 	}
 	return (0);
 }
-
-

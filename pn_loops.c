@@ -37,30 +37,49 @@ pnl_list *fill_pnloop(unsigned long size, char *nums[])
 	return (head);
 }
 
-//Print pn_loop
 void print_pnloop(pnl_list *head) 
 {
-    pnl_list *temp;
+    pnl_list *tmp;
 	
 	if (head == NULL)
-		printf("nil\n");
-	else
 	{
-		temp = head;
-		if (temp == head && temp->next == NULL)
-			printf("%s -> ", (char *)temp->content);
-		else
-		{
-			while (temp->next != head)
-			{
-				printf("%s -> ", (char *)temp->content);
-				temp = temp->next;
-			}
-			printf("%s -> ", (char *)temp->content);
-		}
-	printf("loop\n");
+		printf("nil\n");
+		return;
 	}
+	tmp = head;
+	while (tmp->next != head)
+	{
+		printf("%s -> ", (char *)tmp->content);
+		tmp = tmp->next;
+	}
+	printf("%s -> ", (char *)tmp->content);
+	printf("loop\n");
 }
+
+//Print pn_loop
+// void print_pnloop(pnl_list *head) 
+// {
+//     pnl_list *temp;
+	
+// 	if (head == NULL)
+// 		printf("nil\n");
+// 	else
+// 	{
+// 		temp = head;
+// 		if (temp == head && temp->next == NULL)
+// 			printf("%s -> ", (char *)temp->content);
+// 		else
+// 		{
+// 			while (temp->next != head)
+// 			{
+// 				printf("%s -> ", (char *)temp->content);
+// 				temp = temp->next;
+// 			}
+// 			printf("%s -> ", (char *)temp->content);
+// 		}
+// 	printf("loop\n");
+// 	}
+// }
 
 // Swap the first 2 nodes at the top of loop (top == head)
 pnl_list *swap2top_pnloop(pnl_list *a)
@@ -91,49 +110,39 @@ pnl_list *revrotate_pnloop(pnl_list *a)
 	return (a->prev);
 }
 
+// Delete one node from the pn_loop
+pnl_list *pnl_del(pnl_list *lst)
+{
+	 if (lst == lst->next) {
+        lst = NULL;
+    } else {
+        lst->prev->next = lst->next;
+        lst->next->prev = lst->prev;
+        lst = lst->next;
+    }
+	return(lst);
+}
+
 // Take first element at the top of a and put it at the top of b.
 // Do nothing if a is empty.
-void push2b_pnloop(pnl_list **a, pnl_list **b)
+void pusha2b_pnloop(pnl_list **a, pnl_list **b)
 {
 	pnl_list	*tmp;
 
 	if (*a == NULL)
-		exit (0);
+		return;
 	if (*b == NULL)
 	{
 		*b = pnl_new((*a)->content);
-		if ((*a)->next == *a)
-			*a = NULL;
-		else
-		{
-			((*a)->next)->prev = (*a)->prev;
-			((*a)->prev)->next = (*a)->next;
-			*a = (*a)->next;
-		}	
+		*a = pnl_del(*a);
+		return;
 	}
-	else
-	{
-		tmp = *b;
-		*b = *a;
-		if ((*a)->next == *a)
-			*a = NULL;
-		else
-		{
-			((*a)->next)->prev = (*a)->prev;
-			((*a)->prev)->next = (*a)->next;
-			*a = (*a)->next;
-		}
-		(*b)->next = tmp;
-		if (tmp->prev == tmp)
-		{
-			(*b)->prev = tmp;
-			tmp->next = *b;
-		}
-		else
-		{
-			(*b)->prev = tmp->prev;
-			(tmp->prev)->next = *b;
-			tmp->prev = *b;
-		}
-	}
+	tmp = *b;
+	*b = *a;
+	*a = pnl_del(*a);
+	(*b)->next = tmp;
+	(*b)->prev = tmp->prev;
+	(tmp->prev)->next = *b;
+	tmp->prev = *b;
 }
+
