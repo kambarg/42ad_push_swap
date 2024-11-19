@@ -17,6 +17,10 @@ void push_swap(unsigned long count, char *params[])
 	printf("Linked loop b: ");
 	print_pnloop(b);
 
+	printf("%b\n", is_sorted_list(a, count));
+	if (is_sorted_list(a, count) == true)
+		printf("List a is sorted\n");
+
 	while (count > 0)
 	{
 		printf("\nPush a to b node #%ld:\n", count);

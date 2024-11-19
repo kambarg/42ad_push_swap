@@ -4,6 +4,7 @@
 # include <unistd.h> // read, write
 # include <stdlib.h> // malloc, free, exit, NULL
 # include <limits.h> // MAX_INT, MIN_INT
+#include <stdbool.h> // For boolean variable with values true/false <=> 1/0
 
 # include "libft/libft.h"  // Relative path to libft.h
 
@@ -20,5 +21,5 @@ pnl_list	*swap2top_pnloop(pnl_list *a);
 pnl_list	*rotate_pnloop(pnl_list *a);
 pnl_list	*revrotate_pnloop(pnl_list *a);
 void		pusha2b_pnloop(pnl_list **a, pnl_list **b);
-
+bool		is_sorted_list(pnl_list *lst, unsigned long count);
 #endif
