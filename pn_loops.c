@@ -2,7 +2,7 @@
 #include "push_swap.h"
 
 // Create new node for pn_loop
-pnl_list	*pnl_new(void *content)
+pnl_list	*pnl_new(int content)
 {
 	pnl_list	*n;
 
@@ -24,7 +24,7 @@ pnl_list *fill_pnloop(unsigned long size, char *nums[])
 	head = NULL;
 	while (size > 0)
 	{
-		new = pnl_new(nums[size--]);
+		new = pnl_new(ft_atoi(nums[size--]));
 		if (head != NULL)
 		{
 			new->prev = head->prev;
@@ -49,10 +49,10 @@ void print_pnloop(pnl_list *head)
 	tmp = head;
 	while (tmp->next != head)
 	{
-		printf("%s -> ", (char *)tmp->content);
+		printf("%d -> ", tmp->content);
 		tmp = tmp->next;
 	}
-	printf("%s -> ", (char *)tmp->content);
+	printf("%d -> ", tmp->content);
 	printf("loop\n");
 }
 

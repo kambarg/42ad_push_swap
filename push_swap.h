@@ -10,7 +10,7 @@
 
 typedef struct l_list
 {
-	void			*content;
+	int				content;
 	struct l_list	*prev;
 	struct l_list	*next;
 }	pnl_list;
