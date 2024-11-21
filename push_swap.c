@@ -8,18 +8,20 @@ void push_swap(unsigned long count, char *params[])
 	pnl_list	*b;
 	pnl_list	*head;
 
+// if count == 0 => no input params
 	if (count == 0)
 		exit(0);	
+
+// if count != 0, fill list a with input params, list b is null
 	a = fill_pnloop(count, params);
-	printf("Linked loop a: ");
+	printf("List a: ");
 	print_pnloop(a);
 	b = NULL;
-	printf("Linked loop b: ");
+	printf("List b: ");
 	print_pnloop(b);
 
-	printf("%b\n", is_sorted_list(a, count));
-	if (is_sorted_list(a, count) == true)
-		printf("List a is sorted\n");
+// check if list a is sorted
+	printf("List a is sorted? %d\n", is_sorted_list(a, count));
 
 	while (count > 0)
 	{
