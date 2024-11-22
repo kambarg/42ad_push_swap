@@ -23,6 +23,13 @@ void push_swap(unsigned long count, char *params[])
 // check if list a is sorted: true = 1, false = 0
 	printf("List a is sorted? %d\n", is_sorted_list(a, count));
 
+// 
+	radix_sort(&a, &b, count);
+	printf("List a: ");
+	print_pnloop(a);
+	printf("List b: ");
+	print_pnloop(b);
+
 // push all nodes from a to b by 1 node at a time
 	// while (count > 0)
 	// {

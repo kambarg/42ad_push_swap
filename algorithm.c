@@ -17,3 +17,21 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 	}
 	return (is_sorted);
 }
+
+void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
+{
+	int i;
+	//pnl_list	*node;
+
+	i = 0;
+	//node = *a;
+	//printf("sizeof int in bits: %ld\n", sizeof(list->content) * CHAR_BIT);
+	while (i <= (sizeof(*a)->content) * CHAR_BIT)
+	{
+		if (((*a)->content)&1 == 1)
+			pusha2b_pnloop(a, b);
+		*a = (*a)->next;
+		i++;
+	} 
+	*a = (*a)->next;
+}
