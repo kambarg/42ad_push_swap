@@ -25,6 +25,7 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 // Note. sizeof int in bits: sizeof(list->content) * CHAR_BIT
 void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 {
+<<<<<<< HEAD
 	while ((*a)->next != *a)
 	{
 		if (((*a)->content)&1 == 1)
@@ -33,6 +34,28 @@ void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 			*a = (*a)->next;
 		num--;
 	} 
+=======
+	//int i;
+	pnl_list	*curr;
+
+	//i = 0;
+	
+	//printf("sizeof int in bits: %ld\n", sizeof(list->content) * CHAR_BIT);
+	//while (i <= (sizeof((*a)->content)) * CHAR_BIT)
+	//{
+		curr = *a;
+		while (curr->next != *a)
+		{
+			if ((curr->content) & 1 == 1)
+				pusha2b_pnloop(a, b);
+			curr = curr->next;
+		}
+	//	(curr->content) >> 1;
+
+	//	i++;
+	//} 
+	//*a = (*a)->next;
+>>>>>>> 1af14274f46fd42d3528084958713dc45a823fe4
 }
 
 // void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
