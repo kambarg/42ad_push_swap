@@ -19,17 +19,15 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 }
 
 // Radix sort. 
+// Note. sizeof int in bits: sizeof(list->content) * CHAR_BIT
+
 // Step 1: sort by 1st bit: 1 goes to list b, 0 stays in list a. 
 // Rotate first node to the last to keep the right order.
 // ex: ./a.out 3 5 2 7
 // List a: 2
 // List b: 3 -> 5 -> 7
-// Note. sizeof int in bits: sizeof(list->content) * CHAR_BIT
-void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
+void	rs_1st_bit(pnl_list **a, pnl_list **b, int ops_count)
 {
-	int k;
-
-	k = 0;
 	while ((*a)->next != *a)
 	{
 		if (((*a)->content)&1 == 1)
@@ -37,14 +35,37 @@ void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 			pusha2b_pnloop(a, b);
 			*b = rotate_pnloop(*b);
 			write(1, "pb rb ", 6);
-			k = k + 2;
+			ops_count += 2;
 		}
 		else
 		{
 			*a = rotate_pnloop(*a);
 			write(1, "ra ", 3);
-			k++;
+			ops_count++;
 		}
-		printf("k = %d\n", k);
+		printf("ops_count = %d\n", ops_count);
 	} 
+	while ((*b) != NULL)
+	{
+		pusha2b_pnloop(b, a);
+		write(1, "pa ", 3);
+		*a = rotate_pnloop(*a);
+		write(1, "ra ", 3);
+		ops_count += 2;
+	}
 }
+
+// Step 2: sort by 1st bit: 1 goes to list b, 0 stays in list a. 
+// Rotate first node to the last to keep the right order.
+// ex: ./a.out 3 5 2 7
+// List a: 2
+// List b: 3 -> 5 -> 7
+
+void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
+{
+	int k; 
+
+	k = 0;
+	rs_1st_bit(a, b, k);
+}
+
