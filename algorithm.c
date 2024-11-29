@@ -33,14 +33,15 @@ void	rs_1st_bit(pnl_list **a, pnl_list **b, int ops_count)
 		if (((*a)->content)&1 == 1)
 		{
 			pusha2b_pnloop(a, b);
+			write(1, "pb\n", 3);
 			*b = rotate_pnloop(*b);
-			write(1, "pb rb ", 6);
+			write(1, "rb\n", 3);
 			ops_count += 2;
 		}
 		else
 		{
 			*a = rotate_pnloop(*a);
-			write(1, "ra ", 3);
+			write(1, "ra\n", 3);
 			ops_count++;
 		}
 		printf("ops_count = %d\n", ops_count);
@@ -48,11 +49,12 @@ void	rs_1st_bit(pnl_list **a, pnl_list **b, int ops_count)
 	while ((*b) != NULL)
 	{
 		pusha2b_pnloop(b, a);
-		write(1, "pa ", 3);
+		write(1, "pa\n", 3);
 		*a = rotate_pnloop(*a);
-		write(1, "ra ", 3);
+		write(1, "ra\n", 3);
 		ops_count += 2;
 	}
+	printf("ops_count = %d\n", ops_count);
 }
 
 // Step 2: sort by 1st bit: 1 goes to list b, 0 stays in list a. 
