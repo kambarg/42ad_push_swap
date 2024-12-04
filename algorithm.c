@@ -81,36 +81,3 @@ void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 		i++;
 	}	
 }
-
-
-// void	rs_1bit(pnl_list **a, pnl_list **b, int ops_count, unsigned long num)
-// {
-// 	while ((*a)->next != *a)
-// 	{
-// 		if ((((*a)->content) >> i) & 1 == 1)
-// 		{
-// 			pusha2b_pnloop(a, b);
-// 			write(1, "pb\n", 3);
-// 			*b = rotate_pnloop(*b);
-// 			write(1, "rb\n", 3);
-// 			ops_count += 2;
-// 		}
-// 		else
-// 		{
-// 			*a = rotate_pnloop(*a);
-// 			write(1, "ra\n", 3);
-// 			ops_count++;
-// 		}
-// 	} 
-// 	while ((*b) != NULL)
-// 	{
-// 		pusha2b_pnloop(b, a);
-// 		write(1, "pa\n", 3);
-// 		*a = rotate_pnloop(*a);
-// 		write(1, "ra\n", 3);
-// 		ops_count += 2;
-// 	}
-// 	if (is_sorted_list(*a, num) == 1)
-// 		return;
-// 	printf("ops_count = %d\n", ops_count);
-// }
