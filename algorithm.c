@@ -25,25 +25,25 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 // ex: ./a.out 3 5 2 7
 // List a: 2
 // List b: 3 -> 5 -> 7
-void	rs_split(pnl_list **a, pnl_list **b, int bit)
+void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 {
-	while (((*a)->next)!= *a)
+	while (num > 0)
 	{
 		printf("current bit = %d\n", bit);
 		printf("%d => %d\n", (*a)->content, (*a)->content >> bit);
-		printf("a: %p, next: %p \n", *a, (*a)->next);
 		if ((((*a)->content) >> bit) & 1 == 1)
 		{
 			pusha2b_pnloop(a, b);
 			write(1, "pb\n", 3);
 			*b = rotate_pnloop(*b);
-			write(1, "b\n", 3);
+			write(1, "rb\n", 3);
 		}
 		else
 		{
 			*a = rotate_pnloop(*a);
 			write(1, "ra\n", 3);
 		}
+	num--;
 	}
 }
 
@@ -54,9 +54,8 @@ void	rs_split(pnl_list **a, pnl_list **b, int bit)
 // Res:
 // List a: 2 -> 3 -> 5 -> 7
 // List b: nil
-void	rs_merge(pnl_list **a, pnl_list **b, int bit)
+void	rs_merge(pnl_list **a, pnl_list **b)
 {
-	printf("current bit = %d\n", bit);
 	while ((*b) != NULL)
 	{
 		pusha2b_pnloop(b, a);
@@ -70,15 +69,15 @@ void	rs_merge(pnl_list **a, pnl_list **b, int bit)
 // Sizeof int in bits: sizeof(list->content) * CHAR_BIT  => 32-bit
 void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 {
-	
+
 	int i;
 	
-	i = 2;
+	i = 0;
 	//printf("Sizeof INT in bits: %ld\n", sizeof((*a)->content) * CHAR_BIT);
-	while (i < 3 ) //sizeof((*a)->content) * CHAR_BIT)
+	while (i < sizeof((*a)->content) * CHAR_BIT)
 	{
-		rs_split(a, b, i);
-		rs_merge(a, b, i);
+		rs_split(a, b, i, num);
+		rs_merge(a, b);
 		if (is_sorted_list(*a, num) == 1)
 			return;
 		i++;
