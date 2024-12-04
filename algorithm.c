@@ -27,8 +27,11 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 // List b: 3 -> 5 -> 7
 void	rs_split(pnl_list **a, pnl_list **b, int bit)
 {
-	while ((*a)->next != *a)
+	while (((*a)->next)!= *a)
 	{
+		printf("current bit = %d\n", bit);
+		printf("%d => %d\n", (*a)->content, (*a)->content >> bit);
+		printf("a: %p, next: %p \n", *a, (*a)->next);
 		if ((((*a)->content) >> bit) & 1 == 1)
 		{
 			pusha2b_pnloop(a, b);
@@ -42,7 +45,6 @@ void	rs_split(pnl_list **a, pnl_list **b, int bit)
 			write(1, "ra\n", 3);
 		}
 	}
-	printf("current bit = %d\n", bit);
 }
 
 // Step 2. Merge: attach list b to list a. 
@@ -54,6 +56,7 @@ void	rs_split(pnl_list **a, pnl_list **b, int bit)
 // List b: nil
 void	rs_merge(pnl_list **a, pnl_list **b, int bit)
 {
+	printf("current bit = %d\n", bit);
 	while ((*b) != NULL)
 	{
 		pusha2b_pnloop(b, a);
@@ -61,7 +64,6 @@ void	rs_merge(pnl_list **a, pnl_list **b, int bit)
 		*a = rotate_pnloop(*a);
 		write(1, "ra\n", 3);
 	}
-	printf("current bit = %d\n", bit);
 }
 
 // Step 3. Apply split - merge bit by bit to all bit from 0 to 32
@@ -71,9 +73,9 @@ void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 	
 	int i;
 	
-	i = 0;
+	i = 2;
 	//printf("Sizeof INT in bits: %ld\n", sizeof((*a)->content) * CHAR_BIT);
-	while (i < 2 ) //sizeof((*a)->content) * CHAR_BIT)
+	while (i < 3 ) //sizeof((*a)->content) * CHAR_BIT)
 	{
 		rs_split(a, b, i);
 		rs_merge(a, b, i);
