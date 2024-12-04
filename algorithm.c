@@ -10,7 +10,7 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 	is_sorted = true;
 	while (num > 1)
 	{
-		if ((list->content) < ((list->next)->content))
+		if ((list->content) > ((list->next)->content))
 			is_sorted = false;
 		list = list->next;
 		num--;
@@ -69,17 +69,15 @@ void	rs_merge(pnl_list **a, pnl_list **b)
 // Sizeof int in bits: sizeof(list->content) * CHAR_BIT  => 32-bit
 void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 {
-
 	int i;
 	
 	i = 0;
-	//printf("Sizeof INT in bits: %ld\n", sizeof((*a)->content) * CHAR_BIT);
-	while (i < sizeof((*a)->content) * CHAR_BIT)
+	while ((is_sorted_list(*a, num) == 0) && (i < sizeof((*a)->content) * CHAR_BIT))
 	{
 		rs_split(a, b, i, num);
 		rs_merge(a, b);
-		if (is_sorted_list(*a, num) == 1)
-			return;
+		// if (is_sorted_list(*a, num) == 1)
+		// 	return;
 		i++;
 	}	
 }
