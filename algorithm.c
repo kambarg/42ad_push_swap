@@ -18,7 +18,8 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 	return (is_sorted);
 }
 
-// Bubble sort to check if the list is already sorted, comlexity O(n)
+// Bubble sort to check if the list is already sorted on current bit 
+// comlexity O(n)
 // true = 1, false = 0
 bool is_sorted(pnl_list *list,  int bit, unsigned long num)
 {
@@ -37,11 +38,11 @@ bool is_sorted(pnl_list *list,  int bit, unsigned long num)
 
 // Radix sort. 
 
-// Step 1. Sort by 1 bit: 1 goes to list b, 0 stays in list a. 
+// Step 1. Sort by 1 bit: 0 goes to list b, 1 stays in list a. 
 // Rotate first node to the last to keep the right order.
 // ex: ./a.out 3 5 2 7
-// List a: 2
-// List b: 3 -> 5 -> 7
+// List a: 3 -> 5 -> 7
+// List b: 2
 void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 {
 	if (is_sorted(*a, bit, num) == 1)
@@ -51,28 +52,28 @@ void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 	}
 	while (num > 0)
 	{
-		printf("current bit = %d\n", bit);
-		printf("%d => %d\n", (*a)->content, (*a)->content >> bit);
+		// printf("current bit = %d\n", bit);
+		// printf("List a: ");
+		// print_pnloop(*a);
+		// printf("List b: ");
+		// print_pnloop(*b);
 		if ((((*a)->content) >> bit) & 1 == 1)
-		{
-			pusha2b_pnloop(a, b);
-			write(1, "pb\n", 3);
-			*b = rotate_pnloop(*b);
-			write(1, "rb\n", 3);
-		}
-		else
 		{
 			*a = rotate_pnloop(*a);
 			write(1, "ra\n", 3);
+		}
+		else
+		{
+			pusha2b_pnloop(a, b);
+			write(1, "pb\n", 3);
 		}
 	num--;
 	}
 }
 
-// Step 2. Merge: attach list b to list a. 
-// Rotate first node to the last to keep the right order.
-// List a: 2
-// List b: 3 -> 5 -> 7
+// Step 2. Merge: push list b to list a. 
+// List a: 3 -> 5 -> 7
+// List b: 2
 // Res:
 // List a: 2 -> 3 -> 5 -> 7
 // List b: nil
@@ -82,8 +83,6 @@ void	rs_merge(pnl_list **a, pnl_list **b)
 	{
 		pusha2b_pnloop(b, a);
 		write(1, "pa\n", 3);
-		*a = rotate_pnloop(*a);
-		write(1, "ra\n", 3);
 	}
 }
 
@@ -94,19 +93,18 @@ void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 	int i;
 	
 	i = 0;
-	while ((is_sorted_list(*a, num) == 0) && (i < sizeof((*a)->content) * CHAR_BIT))
+	while ((is_sorted_list(*a, num) != 1) && (i < sizeof((*a)->content) * CHAR_BIT))
 	{
 		rs_split(a, b, i, num);
 		rs_merge(a, b);
 		i++;
-		// printf("List a: ");
-		// print_pnloop(*a);
-		// printf("List b: ");
-		// print_pnloop(*b);
 	}	
-	while (((*a)->prev)->content < 0)
-	{
-		*a = revrotate_pnloop(*a);
-		write(1, "rra\n", 4);
+	if ((*a)->content > 0)
+	{ 
+		while (((*a)->prev)->content < 0)
+		{
+			*a = revrotate_pnloop(*a);
+			write(1, "rra\n", 4);
+		}
 	}
 }
