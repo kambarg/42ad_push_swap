@@ -17,11 +17,11 @@ void push_swap(unsigned long count, char *params[])
 	printf("List a: ");
 	print_pnloop(a);
 	b = NULL;
-	printf("List b: ");
-	print_pnloop(b);
+	// printf("List b: ");
+	// print_pnloop(b);
 
 // check if list a is sorted: true = 1, false = 0
-	printf("List a is sorted? %d\n", is_sorted_list(a, count));
+//	printf("List a is sorted? %d\n", is_sorted_list(a, count));
 
 // 
 	radix_sort(&a, &b, count);
