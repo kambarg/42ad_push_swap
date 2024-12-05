@@ -18,6 +18,23 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 	return (is_sorted);
 }
 
+// Bubble sort to check if the list is already sorted, comlexity O(n)
+// true = 1, false = 0
+bool is_sorted(pnl_list *list,  int bit, unsigned long num)
+{
+	bool	is_sorted;
+
+	is_sorted = true;
+	while (num > 1)
+	{
+		if ((((list->content) >> bit) & 1) > ((((list->next)->content) >> bit) & 1))
+			is_sorted = false;
+		list = list->next;
+		num--;
+	}
+	return (is_sorted);
+}
+
 // Radix sort. 
 
 // Step 1. Sort by 1 bit: 1 goes to list b, 0 stays in list a. 
@@ -27,6 +44,11 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 // List b: 3 -> 5 -> 7
 void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 {
+	if (is_sorted(*a, bit, num) == 1)
+	{
+		// printf("sorted\n");
+		return;
+	}
 	while (num > 0)
 	{
 		printf("current bit = %d\n", bit);
@@ -76,8 +98,15 @@ void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 	{
 		rs_split(a, b, i, num);
 		rs_merge(a, b);
-		// if (is_sorted_list(*a, num) == 1)
-		// 	return;
 		i++;
+		// printf("List a: ");
+		// print_pnloop(*a);
+		// printf("List b: ");
+		// print_pnloop(*b);
 	}	
+	while (((*a)->prev)->content < 0)
+	{
+		*a = revrotate_pnloop(*a);
+		write(1, "rra\n", 4);
+	}
 }
