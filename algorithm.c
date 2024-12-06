@@ -19,8 +19,7 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 }
 
 // Radix sort. 
-
-// Step 0. Check if put into b list is needed on the current bit 
+// Step 0. Check if the list is sorted on current bit 
 // comlexity O(n)
 // true = 1, false = 0
 bool is_sorted(pnl_list *list,  int bit, unsigned long num)
@@ -28,9 +27,9 @@ bool is_sorted(pnl_list *list,  int bit, unsigned long num)
 	bool	is_sorted;
 
 	is_sorted = true;
-	while (num > 0)
+	while (num > 1)
 	{
-		if ((((list->content) >> bit) & 1) != 1)
+		if ((((list->content) >> bit) & 1) > ((((list->next)->content) >> bit) & 1))
 			is_sorted = false;
 		list = list->next;
 		num--;
@@ -39,6 +38,7 @@ bool is_sorted(pnl_list *list,  int bit, unsigned long num)
 }
 
 // Step 1. Sort by 1 bit: 0 goes to list b, 1 stays in list a. 
+// Skip rotates if the list is sorted on current bit.
 // ex: ./a.out 3 5 2 7
 // List a: 3 -> 5 -> 7
 // List b: 2
@@ -86,6 +86,7 @@ void	rs_merge(pnl_list **a, pnl_list **b)
 }
 
 // Step 3. Apply split - merge bit by bit to all bit from 0 to 32
+// Reverse rotate to put negative numbers forward 
 // Sizeof int in bits: sizeof(list->content) * CHAR_BIT  => 32-bit
 void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 {
