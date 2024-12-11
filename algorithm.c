@@ -44,11 +44,14 @@ bool is_sorted(pnl_list *list,  int bit, unsigned long num)
 // List b: 2
 void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 {
+	int k;
+
 	if (is_sorted(*a, bit, num) == 1)
 	{
 		// printf("sorted\n");
 		return;
 	}
+	k = 0;
 	while (num > 0)
 	{
 		// printf("current bit = %d\n", bit);
@@ -56,15 +59,22 @@ void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 		// print_pnloop(*a);
 		// printf("List b: ");
 		// print_pnloop(*b);
-		if ((((*a)->content) >> bit) & 1 == 1)
+		if (((((*a)->content) >> bit) & 1) == 1)
 		{
-			*a = rotate_pnloop(*a);
-			write(1, "ra\n", 3);
+			*a = (*a)->next;
+			k++;
+			//write(1, "ra\n", 3);
 		}
 		else
 		{
+			while (k > 0)
+			{
+				write(1, "ra\n", 3);
+				k--;
+			}				
 			pusha2b_pnloop(a, b);
 			write(1, "pb\n", 3);
+			k = 0;
 		}
 	num--;
 	}
@@ -90,7 +100,7 @@ void	rs_merge(pnl_list **a, pnl_list **b)
 // Sizeof int in bits: sizeof(list->content) * CHAR_BIT  => 32-bit
 void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 {
-	int i;
+	unsigned int i;
 	
 	i = 0;
 	while ((is_sorted_list(*a, num) != 1) && (i < sizeof((*a)->content) * CHAR_BIT))

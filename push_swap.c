@@ -6,7 +6,7 @@ void push_swap(unsigned long count, char *params[])
 {
 	pnl_list	*a;
 	pnl_list	*b;
-	pnl_list	*head;
+//	pnl_list	*head;
 
 // if count == 0 => no input params
 	if (count == 0)
