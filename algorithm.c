@@ -19,39 +19,33 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 }
 
 // Radix sort. 
-// Step 0. Check if the list is sorted on current bit 
+// Step 0. Check if all list elements' current bit == 1. Then no split on current bit 
 // comlexity O(n)
 // true = 1, false = 0
-bool is_sorted(pnl_list *list,  int bit, unsigned long num)
+bool no_split_by_bit(pnl_list *list,  int bit, unsigned long num)
 {
-	bool	is_sorted;
+	bool	no_split;
 
-	is_sorted = true;
+	no_split = true;
 	while (num > 1)
 	{
 		if ((((list->content) >> bit) & 1) > ((((list->next)->content) >> bit) & 1))
-			is_sorted = false;
+			no_split = false;
 		list = list->next;
 		num--;
 	}
-	return (is_sorted);
+	return (no_split);
 }
 
 // Step 1. Sort by 1 bit: 0 goes to list b, 1 stays in list a. 
-// Skip rotates if the list is sorted on current bit.
+// Skip rotates if all list elements' current bit == 1
 // ex: ./a.out 3 5 2 7
 // List a: 3 -> 5 -> 7
 // List b: 2
 void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 {
-	int k;
-
-	if (is_sorted(*a, bit, num) == 1)
-	{
-		// printf("sorted\n");
+	if (no_split_by_bit(*a, bit, num) == 1)
 		return;
-	}
-	k = 0;
 	while (num > 0)
 	{
 		// printf("current bit = %d\n", bit);
@@ -61,20 +55,13 @@ void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 		// print_pnloop(*b);
 		if (((((*a)->content) >> bit) & 1) == 1)
 		{
-			*a = (*a)->next;
-			k++;
-			//write(1, "ra\n", 3);
+			*a = rotate_pnloop(*a);
+			write(1, "ra\n", 3);
 		}
 		else
-		{
-			while (k > 0)
-			{
-				write(1, "ra\n", 3);
-				k--;
-			}				
+		{			
 			pusha2b_pnloop(a, b);
 			write(1, "pb\n", 3);
-			k = 0;
 		}
 	num--;
 	}

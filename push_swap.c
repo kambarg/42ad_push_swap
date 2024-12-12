@@ -14,8 +14,8 @@ void push_swap(unsigned long count, char *params[])
 
 // if count != 0, fill list a with input params, list b is null
 	a = fill_pnloop(count, params);
-	printf("List a: ");
-	print_pnloop(a);
+	// printf("List a: ");
+	// print_pnloop(a);
 	b = NULL;
 	// printf("List b: ");
 	// print_pnloop(b);
@@ -25,10 +25,10 @@ void push_swap(unsigned long count, char *params[])
 
 // 
 	radix_sort(&a, &b, count);
-	printf("List a: ");
-	print_pnloop(a);
-	printf("List b: ");
-	print_pnloop(b);
+	// printf("List a: ");
+	// print_pnloop(a);
+	// printf("List b: ");
+	// print_pnloop(b);
 
 // push all nodes from a to b by 1 node at a time
 	// while (count > 0)
