@@ -96,9 +96,9 @@ void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 		rs_merge(a, b);
 		i++;
 	}	
-	if ((*a)->content > 0)
+	if (((*a)->content) >= 0)
 	{ 
-		while (((*a)->prev)->content < 0)
+		while ((((*a)->prev)->content) < 0)
 		{
 			*a = revrotate_pnloop(*a);
 			write(1, "rra\n", 4);
