@@ -87,7 +87,7 @@ bool correct_input(int argc, char *argv[])
 	return (1);	
 }
 
-int main(int argc, char *argv[]) 
-{
-	printf("Input parameters are correct? %d\n", correct_input(argc, argv));
-}
+// int main(int argc, char *argv[]) 
+// {
+// 	printf("Input parameters are correct? %d\n", correct_input(argc, argv));
+// }

@@ -15,8 +15,11 @@ void push_swap(unsigned long count, char *params[])
 // if count != 0, check:
 // params all int
 // (INT_MIN <= params <= INT_MAX) and no duplicates
-
-
+	if (correct_input(int argc, char *argv[]) == 0)
+	{
+		write(1, "Error\n", 6);
+		exit(1);
+	}
 //fill list a with input params, list b is null
 	a = fill_pnloop(count, params);
 	// printf("List a: ");
