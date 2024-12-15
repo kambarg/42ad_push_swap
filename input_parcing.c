@@ -1,3 +1,4 @@
+#include "push_swap.h"
 #include <stdbool.h>
 #include <stdio.h>
 #include <limits.h>
