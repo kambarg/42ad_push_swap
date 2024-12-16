@@ -1,5 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   input_parcing.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/16 16:10:39 by gkambarb          #+#    #+#             */
+/*   Updated: 2024/12/16 16:12:12 by gkambarb         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
-// #include <stdio.h>
 
 bool is_num(char *str) {
     int j = 0;
@@ -16,6 +27,7 @@ bool is_num(char *str) {
         return 1;
     return 0;
 }
+
 
 bool is_dup_outr(unsigned long size, char *nums[])
 {
