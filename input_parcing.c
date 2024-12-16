@@ -1,7 +1,5 @@
 #include "push_swap.h"
-#include <stdbool.h>
-#include <stdio.h>
-#include <limits.h>
+// #include <stdio.h>
 
 bool is_num(char *str) {
     int j = 0;
@@ -17,35 +15,6 @@ bool is_num(char *str) {
     if (str[j] == '\0')
         return 1;
     return 0;
-}
-
-long	ft_atoi(const char *str)
-{
-	int	i;
-	long	sign;
-	long	result;
-
-	i = 0;
-	sign = 1;
-	result = 0;
-	while (str[i] == ' ' || (str[i] >= '\t' && str[i] <= '\r'))
-		i++;
-	if (str[i] == '-')
-	{
-		sign = -1 * sign;
-		i++;
-	}
-	else if (str[i] == '+')
-	{
-		sign = 1 * sign;
-		i++;
-	}
-	while (str[i] >= '0' && str[i] <= '9')
-	{
-		result = result * 10 + (str[i] - '0');
-		i++;
-	}
-	return (sign * result);
 }
 
 bool is_dup_outr(unsigned long size, char *nums[])
@@ -70,24 +39,19 @@ bool is_dup_outr(unsigned long size, char *nums[])
 	return (0);
 }
 
-bool correct_input(int argc, char *argv[]) 
+bool correct_input(unsigned long count, char *params[]) 
 {
     int k;
 
     k = 1; // Start from 1 to skip the program name
-    while (k < argc) 
+    while (k < count) 
 	{
-        if (is_num(argv[k]) == 0) // is_num false
+        if (is_num(params[k]) == 0) // is_num false
             return (0); // correct_input false
         k++;
     }
 
-	if (is_dup_outr(argc - 1, argv) == 1) // found dup or outofrange value
+	if (is_dup_outr(count, params) == 1) // found dup or outofrange value
 		return (0); // correct_input false
 	return (1);	
 }
-
-// int main(int argc, char *argv[]) 
-// {
-// 	printf("Input parameters are correct? %d\n", correct_input(argc, argv));
-// }

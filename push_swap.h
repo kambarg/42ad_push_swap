@@ -2,6 +2,7 @@
 # define PUSH_SWAP_H
 
 # include <unistd.h> // read, write
+# include <limits.h> // INT_MAX, INT_MIN
 # include <stdlib.h> // malloc, free, exit, NULL
 # include <limits.h> // MAX_INT, MIN_INT, CHAR_BIT
 #include <stdbool.h> // For boolean variable with values true/false <=> 1/0
@@ -15,6 +16,8 @@ typedef struct l_list
 	struct l_list	*next;
 }	pnl_list;
 
+
+bool correct_input(unsigned long count, char *params[]);
 pnl_list	*fill_pnloop(unsigned long size, char *nums[]);
 void		print_pnloop(pnl_list *head);
 pnl_list	*swap2top_pnloop(pnl_list *a);

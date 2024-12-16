@@ -8,6 +8,7 @@ LIBFT = $(LIBFT_DIR)/libft.a
 
 SOURCES = \
 				push_swap.c \
+				input_parcing.c \
 				pn_loops.c \
 				algorithm.c
 
