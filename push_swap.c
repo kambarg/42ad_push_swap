@@ -22,8 +22,8 @@ void push_swap(unsigned long count, char *params[])
 	}
 //fill list a with input params, list b is null
 	a = fill_pnloop(count, params);
-	printf("List a: ");
-	print_pnloop(a);
+	// printf("List a: ");
+	// print_pnloop(a);
 	b = NULL;
 	// printf("List b: ");
 	// print_pnloop(b);

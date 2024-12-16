@@ -41,7 +41,7 @@ bool is_dup_outr(unsigned long size, char *nums[])
 
 bool correct_input(unsigned long count, char *params[]) 
 {
-    int k;
+    unsigned long k;
 
     k = 1; // Start from 1 to skip the program name
     while (k < count) 

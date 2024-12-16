@@ -23,13 +23,14 @@ $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
 $(NAME): $(OBJECTS)
-	$(CC) $(CFLAG) -o $(NAME) $(OBJECTS) $(LIBFT)
+	$(CC) $(CFLAGS) -o $(NAME) $(OBJECTS) $(LIBFT)
  
 clean:
 	rm -f $(OBJECTS)
 
 fclean: clean
 	rm -f $(NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
