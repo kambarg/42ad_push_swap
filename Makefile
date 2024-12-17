@@ -10,6 +10,7 @@ SOURCES = \
 				push_swap.c \
 				input_parcing.c \
 				pn_loops.c \
+				ops.c \
 				algorithm.c
 
 OBJECTS = $(SOURCES:.c=.o)
