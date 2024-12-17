@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
+/*   Updated: 2024/12/16 16:14:22 by gkambarb         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include <stdio.h>
 #include "push_swap.h"
 
@@ -22,8 +34,8 @@ void push_swap(unsigned long count, char *params[])
 	}
 //fill list a with input params, list b is null
 	a = fill_pnloop(count, params);
-	printf("List a: ");
-	print_pnloop(a);
+	// printf("List a: ");
+	// print_pnloop(a);
 	b = NULL;
 	// printf("List b: ");
 	// print_pnloop(b);
