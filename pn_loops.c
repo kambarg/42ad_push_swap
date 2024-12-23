@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/17 20:47:14 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/23 23:31:48 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,18 +63,49 @@ pnl_list *fill_pnloop(unsigned long size, char *nums[])
 	return (head);
 }
 
-// void index_pnloop(unsigned long size, char *nums[])
-// {
-// 	int min;
-
-// 	min = INT_MAX; //initialize the largest possible value
-// 	while(size > 0)
-// 	{
-// 		if (nums[size]->content > min)
-// 			min = nums[]
-// 	}
+void index_pnloop(unsigned long size, pnl_list *a)
+{
+	unsigned long i; 
+	unsigned long j;
 	
-// }
+	i = 0;
+	j = 0;
+	while (i < size - 1)
+	{
+		while (j < size - i - 1)
+		{
+			if (a->content > (a->next)->content)
+			{
+				a->index = j + 1;
+				(a->next)->index = j;
+			}
+			a = a->next;
+			j++;
+		}
+		i++;
+	}
+	a = a->next;
+}	
+
+// Print nodes indexes of the pnl loop
+void print_ind(pnl_list *head) 
+{
+    pnl_list *tmp;
+	
+	if (head == NULL)
+	{
+		printf("nil\n");
+		return;
+	}
+	tmp = head;
+	while (tmp->next != head)
+	{
+		printf("%d -> ", tmp->index);
+		tmp = tmp->next;
+	}
+	printf("%d -> ", tmp->index);
+	printf("loop\n");
+}
 
 // Print nodes contents of the pnl loop
 void print_pnloop(pnl_list *head) 
