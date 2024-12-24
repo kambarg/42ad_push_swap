@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/23 23:26:47 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/24 14:32:57 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,8 @@ void push_swap(unsigned long count, char *params[])
 	// printf("List b: ");
 	// print_pnloop(b);
 
-	index_pnloop(count, a);
-	printf("List a indexed: ");
+	//index_pnloop(count, a);
+	printf("Indx a: ");
 	print_ind(a);
 
 // 

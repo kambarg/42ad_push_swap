@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/23 23:31:48 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/24 14:36:31 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #include "push_swap.h"
 
 // Create new node for pn_loop
-pnl_list	*pnl_new(int content)
+pnl_list	*pnl_new(int content, int index)
 {
 	pnl_list	*n;
 
@@ -22,7 +22,7 @@ pnl_list	*pnl_new(int content)
 	if (!n)
 		return (NULL);
 	n->content = content;
-	n->index = -1;
+	n->index = index;
 	n->prev = n;
 	n->next = n;
 	return (n);
@@ -50,7 +50,7 @@ pnl_list *fill_pnloop(unsigned long size, char *nums[])
 	head = NULL;
 	while (size > 0)
 	{
-		new = pnl_new(ft_atoi(nums[size--]));
+		new = pnl_new(ft_atoi(nums[size]), size-1);
 		if (head != NULL)
 		{
 			new->prev = head->prev;
@@ -59,32 +59,52 @@ pnl_list *fill_pnloop(unsigned long size, char *nums[])
 			head->prev = new;
 		}
 		head = new;
+		size--;
 	}
 	return (head);
 }
 
 void index_pnloop(unsigned long size, pnl_list *a)
 {
-	unsigned long i; 
+	int curr_min;
+	//int prev_min;
+	unsigned long i;
 	unsigned long j;
-	
+
+	curr_min = INT_MAX;
 	i = 0;
 	j = 0;
-	while (i < size - 1)
+	while (i < size)
 	{
-		while (j < size - i - 1)
+		while (j < size)
 		{
-			if (a->content > (a->next)->content)
+			if (a->content < curr_min)
 			{
-				a->index = j + 1;
-				(a->next)->index = j;
+					curr_min = a->content;
+					a->index = i;
+					(a->prev)->index = -1;
 			}
 			a = a->next;
 			j++;
 		}
-		i++;
-	}
-	a = a->next;
+		i++;		
+	}	
+	
+	// while (i < size - 1)
+	// {
+	// 	while (j < size - i - 1)
+	// 	{
+	// 		if (a->content > (a->next)->content)
+	// 		{
+	// 			a->index = j + 1;
+	// 			(a->next)->index = j;
+	// 		}
+	// 		a = a->next;
+	// 		j++;
+	// 	}
+	// 	i++;
+	// }
+	// a = a->next;
 }	
 
 // Print nodes indexes of the pnl loop

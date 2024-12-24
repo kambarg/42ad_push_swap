@@ -19,7 +19,7 @@ typedef struct l_list
 
 
 bool		correct_input(unsigned long count, char *params[]);
-pnl_list	*pnl_new(int content);
+pnl_list	*pnl_new(int content, int index);
 pnl_list	*pnl_del(pnl_list *lst); 
 pnl_list	*fill_pnloop(unsigned long size, char *nums[]);
 void		print_pnloop(pnl_list *head);
