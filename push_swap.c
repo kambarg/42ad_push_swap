@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/24 14:32:57 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/24 15:03:21 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 void push_swap(unsigned long count, char *params[])
 {
 	pnl_list	*a;
-	pnl_list	*b;
+//	pnl_list	*b;
 //	pnl_list	*head;
 
 // if count == 0 => no input params
@@ -36,16 +36,21 @@ void push_swap(unsigned long count, char *params[])
 	a = fill_pnloop(count, params);
 	printf("List a: ");
 	print_pnloop(a);
-	b = NULL;
+	//b = NULL;
 	// printf("List b: ");
 	// print_pnloop(b);
 
-	//index_pnloop(count, a);
 	printf("Indx a: ");
+	print_ind(a);
+	
+	reindex_pnloop(count, a);
+	printf("List a: ");
+	print_pnloop(a);
+	printf("Rein a: ");
 	print_ind(a);
 
 // 
-	radix_sort(&a, &b, count);
+	//radix_sort(&a, &b, count);
 	// printf("List a: ");
 	// print_pnloop(a);
 	// printf("List b: ");

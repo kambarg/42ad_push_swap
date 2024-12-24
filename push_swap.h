@@ -28,7 +28,7 @@ void		pusha2b_pnloop(pnl_list **a, pnl_list **b);
 pnl_list	*rotate_pnloop(pnl_list *a);
 pnl_list	*revrotate_pnloop(pnl_list *a);
 bool		is_sorted_list(pnl_list *lst, unsigned long count);
-void		index_pnloop(unsigned long size, pnl_list *a);
+void		reindex_pnloop(unsigned long size, pnl_list *a);
 void 		print_ind(pnl_list *head);
 void		radix_sort(pnl_list **a, pnl_list **b, unsigned long num);
 #endif

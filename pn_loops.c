@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/24 14:36:31 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/24 15:12:48 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,32 +64,32 @@ pnl_list *fill_pnloop(unsigned long size, char *nums[])
 	return (head);
 }
 
-void index_pnloop(unsigned long size, pnl_list *a)
+void reindex_pnloop(unsigned long size, pnl_list *a)
 {
-	int curr_min;
-	//int prev_min;
+	int tmp;
 	unsigned long i;
 	unsigned long j;
-
-	curr_min = INT_MAX;
+	
+	tmp = -1;
 	i = 0;
 	j = 0;
 	while (i < size)
 	{
-		while (j < size)
+		j = 0;
+		while (j < size - i)
 		{
-			if (a->content < curr_min)
+			if (a->content > (a->next)->content)
 			{
-					curr_min = a->content;
-					a->index = i;
-					(a->prev)->index = -1;
+				tmp = a->index;
+				a->index = (a->next)->index;
+				(a->next)->index = tmp;
 			}
 			a = a->next;
 			j++;
 		}
-		i++;		
-	}	
-	
+		i++;	
+	}
+
 	// while (i < size - 1)
 	// {
 	// 	while (j < size - i - 1)
