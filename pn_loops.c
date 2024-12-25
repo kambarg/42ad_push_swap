@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/24 15:12:48 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/25 00:35:11 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,45 +66,31 @@ pnl_list *fill_pnloop(unsigned long size, char *nums[])
 
 void reindex_pnloop(unsigned long size, pnl_list *a)
 {
-	int tmp;
+	int cmin;
+	int pmin;
 	unsigned long i;
 	unsigned long j;
 	
-	tmp = -1;
 	i = 0;
-	j = 0;
+	cmin = INT_MAX;
+	pmin = INT_MIN;
 	while (i < size)
 	{
 		j = 0;
-		while (j < size - i)
+		while (j < size)
 		{
-			if (a->content > (a->next)->content)
+			if (a->content < cmin && a->content > pmin)
 			{
-				tmp = a->index;
-				a->index = (a->next)->index;
-				(a->next)->index = tmp;
-			}
+				cmin = a->content;
+				a->index = i;
+			}			
 			a = a->next;
 			j++;
 		}
-		i++;	
+		pmin = cmin;
+		cmin = INT_MAX;
+		i++;
 	}
-
-	// while (i < size - 1)
-	// {
-	// 	while (j < size - i - 1)
-	// 	{
-	// 		if (a->content > (a->next)->content)
-	// 		{
-	// 			a->index = j + 1;
-	// 			(a->next)->index = j;
-	// 		}
-	// 		a = a->next;
-	// 		j++;
-	// 	}
-	// 	i++;
-	// }
-	// a = a->next;
 }	
 
 // Print nodes indexes of the pnl loop
