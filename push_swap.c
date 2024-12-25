@@ -6,11 +6,11 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/25 00:56:17 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/25 20:10:05 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
+//#include <stdio.h>
 #include "push_swap.h"
 
 //if count == 0, the program must not display anything and give the prompt back
@@ -18,7 +18,6 @@ void push_swap(unsigned long count, char *params[])
 {
 	pnl_list	*a;
 	pnl_list	*b;
-//	pnl_list	*head;
 
 // if count == 0 => no input params
 	if (count == 0)
@@ -32,6 +31,7 @@ void push_swap(unsigned long count, char *params[])
 		write(1, "Error\n", 6);
 		exit(1);
 	}
+	
 //fill list a with input params, list b is null
 	a = fill_pnloop(count, params);
 	// printf("List a: ");
@@ -47,7 +47,6 @@ void push_swap(unsigned long count, char *params[])
 	// printf("Rein a: ");
 	// print_ind(a);
 
-// 
 	radix_sort(&a, &b, count);
 	// printf("List a: ");
 	// print_pnloop(a);
