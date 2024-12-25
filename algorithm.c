@@ -18,23 +18,27 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 	return (is_sorted);
 }
 
-// Radix sort. 
+// Radix sort (applied to indexes, not input nums in contents!)
 // Step 0. Check if all list elements' current bit == 1. Then no split on current bit 
 // comlexity O(n)
 // true = 1, false = 0
-bool no_split_by_bit(pnl_list *list,  int bit, unsigned long num)
+// 1 > 1
+// 1 > 0 => only this case gives false
+// 0 > 1
+// 0 > 0
+bool is_all_1(pnl_list *list,  int bit, unsigned long num)
 {
-	bool	no_split;
+	bool	is_1s;
 
-	no_split = true;
+	is_1s = true;
 	while (num > 1)
 	{
-		if ((((list->content) >> bit) & 1) > ((((list->next)->content) >> bit) & 1))
-			no_split = false;
+		if ((((list->index) >> bit) & 1) != 1) //((((list->index) >> bit) & 1) > ((((list->next)->index) >> bit) & 1))
+			is_1s = false;
 		list = list->next;
 		num--;
 	}
-	return (no_split);
+	return (is_1s);
 }
 
 // Step 1. Sort by 1 bit: 0 goes to list b, 1 stays in list a. 
@@ -44,7 +48,7 @@ bool no_split_by_bit(pnl_list *list,  int bit, unsigned long num)
 // List b: 2
 void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 {
-	if (no_split_by_bit(*a, bit, num) == 1)
+	if (is_all_1(*a, bit, num) == 1)
 		return;
 	while (num > 0)
 	{
@@ -53,7 +57,7 @@ void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 		// print_pnloop(*a);
 		// printf("List b: ");
 		// print_pnloop(*b);
-		if (((((*a)->content) >> bit) & 1) == 1)
+		if (((((*a)->index) >> bit) & 1) == 1)
 		{
 			*a = rotate_pnloop(*a);
 			write(1, "ra\n", 3);
@@ -63,7 +67,7 @@ void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 			pusha2b_pnloop(a, b);
 			write(1, "pb\n", 3);
 		}
-	num--;
+		num--;
 	}
 }
 
@@ -96,12 +100,12 @@ void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 		rs_merge(a, b);
 		i++;
 	}	
-	if (((*a)->content) >= 0)
-	{ 
-		while ((((*a)->prev)->content) < 0)
-		{
-			*a = revrotate_pnloop(*a);
-			write(1, "rra\n", 4);
-		}
-	}
+	// if (((*a)->content) >= 0)
+	// { 
+	// 	while ((((*a)->prev)->content) < 0)
+	// 	{
+	// 		*a = revrotate_pnloop(*a);
+	// 		write(1, "rra\n", 4);
+	// 	}
+	// }
 }
