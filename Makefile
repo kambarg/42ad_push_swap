@@ -11,7 +11,7 @@ SOURCES = \
 				input_parcing.c \
 				pn_loops.c \
 				ops.c \
-				algorithm.c \
+				algo_radix.c \
 				algo_small.c
 
 OBJECTS = $(SOURCES:.c=.o)

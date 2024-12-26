@@ -6,11 +6,10 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/26 22:50:51 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/27 01:48:54 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
 #include "push_swap.h"
 
 // Create new node for pn_loop
@@ -64,6 +63,7 @@ pnl_list *fill_pnloop(unsigned long size, char *nums[])
 	return (head);
 }
 
+// indexing nodes 0, 1, ... starting from the minimal input param
 void reindex_pnloop(unsigned long size, pnl_list *a)
 {
 	int cmin;
@@ -94,41 +94,41 @@ void reindex_pnloop(unsigned long size, pnl_list *a)
 }	
 
 // Print nodes indexes of the pnl loop
-void print_ind(pnl_list *head) 
-{
-    pnl_list *tmp;
+//void print_ind(pnl_list *head) 
+//{
+//    pnl_list *tmp;
 	
-	if (head == NULL)
-	{
-		printf("nil\n");
-		return;
-	}
-	tmp = head;
-	while (tmp->next != head)
-	{
-		printf("%d -> ", tmp->index);
-		tmp = tmp->next;
-	}
-	printf("%d -> ", tmp->index);
-	printf("loop\n");
-}
+//	if (head == NULL)
+//	{
+//		printf("nil\n");
+//		return;
+//	}
+//	tmp = head;
+//	while (tmp->next != head)
+//	{
+//		printf("%d -> ", tmp->index);
+//		tmp = tmp->next;
+//	}
+//	printf("%d -> ", tmp->index);
+//	printf("loop\n");
+//}
 
 // Print nodes contents of the pnl loop
-void print_pnloop(pnl_list *head) 
-{
-    pnl_list *tmp;
+//void print_pnloop(pnl_list *head) 
+//{
+//    pnl_list *tmp;
 	
-	if (head == NULL)
-	{
-		printf("nil\n");
-		return;
-	}
-	tmp = head;
-	while (tmp->next != head)
-	{
-		printf("%d -> ", tmp->content);
-		tmp = tmp->next;
-	}
-	printf("%d -> ", tmp->content);
-	printf("loop\n");
-}
+//	if (head == NULL)
+//	{
+//		printf("nil\n");
+//		return;
+//	}
+//	tmp = head;
+//	while (tmp->next != head)
+//	{
+//		printf("%d -> ", tmp->content);
+//		tmp = tmp->next;
+//	}
+//	printf("%d -> ", tmp->content);
+//	printf("loop\n");
+//}

@@ -6,11 +6,10 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/27 01:16:55 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/27 01:50:27 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-//#include <stdio.h>
 #include "push_swap.h"
 
 //if count == 0, the program must not display anything and give the prompt back
@@ -39,9 +38,6 @@ void push_swap(unsigned long count, char *params[])
 	b = NULL;
 	// printf("List b: ");
 	// print_pnloop(b);
-
-	// printf("Indx a: ");
-	// print_ind(a);
 	
 	reindex_pnloop(count, a);
 	// printf("Rein a: ");
@@ -57,7 +53,6 @@ void push_swap(unsigned long count, char *params[])
 	// print_pnloop(a);
 	// printf("List b: ");
 	// print_pnloop(b);
-
 }
 
 // example: 2 3 1 5 6 8

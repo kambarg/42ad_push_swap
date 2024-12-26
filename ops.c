@@ -6,11 +6,10 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 18:48:47 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/26 22:55:07 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/27 01:45:32 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
 #include "push_swap.h"
 
 // Take first element at the top of a and put it at the top of b.
@@ -64,3 +63,4 @@ pnl_list *revrotate_pnloop(pnl_list *a)
  	a->prev = tmp;
  	return (tmp);
  }
+  
