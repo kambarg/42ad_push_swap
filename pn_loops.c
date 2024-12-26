@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/25 00:35:11 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/26 22:50:51 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,20 +132,3 @@ void print_pnloop(pnl_list *head)
 	printf("%d -> ", tmp->content);
 	printf("loop\n");
 }
-
-// Swap the first 2 nodes at the top of loop (top == head)
-// pnl_list *swap2top_pnloop(pnl_list *a)
-// {
-// 	pnl_list	*tmp;
-	
-// 	if (a == NULL || a->next == NULL)
-// 		return(a);
-// 	tmp = a->next;
-// 	a->next = tmp->next;
-// 	(tmp->next)->prev = a;
-// 	tmp->next = a;
-// 	tmp->prev = a->prev;
-// 	(a->prev)->next = tmp;
-// 	a->prev = tmp;
-// 	return (tmp);
-// }

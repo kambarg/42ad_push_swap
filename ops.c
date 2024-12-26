@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 18:48:47 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/24 14:28:43 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/26 22:55:07 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,3 +47,20 @@ pnl_list *revrotate_pnloop(pnl_list *a)
 {
 	return (a->prev);
 }
+
+ // Swap the first 2 nodes at the top of loop (top == head)
+ pnl_list *swap2top_pnloop(pnl_list *a)
+ {
+ 	pnl_list	*tmp;
+	
+ 	if (a == NULL || a->next == NULL)
+ 		return(a);
+ 	tmp = a->next;
+ 	a->next = tmp->next;
+ 	(tmp->next)->prev = a;
+ 	tmp->next = a;
+ 	tmp->prev = a->prev;
+ 	(a->prev)->next = tmp;
+ 	a->prev = tmp;
+ 	return (tmp);
+ }
