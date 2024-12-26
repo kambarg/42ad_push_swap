@@ -32,4 +32,5 @@ void		reindex_pnloop(unsigned long size, pnl_list *a);
 void 		print_ind(pnl_list *head);
 void		radix_sort(pnl_list **a, pnl_list **b, unsigned long num);
 void		list3_sort(pnl_list **a, unsigned long num);
+void		list5_sort(pnl_list **a, pnl_list **b, unsigned long num);
 #endif

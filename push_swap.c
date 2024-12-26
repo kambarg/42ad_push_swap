@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/26 23:21:59 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/27 01:16:55 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,8 @@ void push_swap(unsigned long count, char *params[])
 
 	if (count == 3)
 		list3_sort(&a, count);
+	else if (count == 5)
+		list5_sort(&a, &b, count);
 	else
 		radix_sort(&a, &b, count);
 	// printf("List a: ");
