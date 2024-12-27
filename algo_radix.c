@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:53:23 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/27 09:52:15 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/27 19:09:11 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,24 +55,33 @@ bool	is_all_0(pnl_list *list, int bit, unsigned long num)
 // Res:
 // List a: 3 -> 5 -> 7
 // List b: 2
-void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
+int	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 {
+	int save;
+	
+	save = 0;
 	if (is_all_0(*a, bit, num) == 1)
-		return ;
+		return (0);
 	while (num > 0)
 	{
 		if (((((*a)->index) >> bit) & 1) == 1)
 		{
+			while (save > 0)
+			{
+				write(1, "pb\n", 3);
+				save--;
+			}				
 			*a = rotate_pnloop(*a);
 			write(1, "ra\n", 3);
 		}
 		else
 		{
 			pusha2b_pnloop(a, b);
-			write(1, "pb\n", 3);
+			save++;
 		}
 		num--;
 	}
+	return (save);
 }
 
 // Step 2. Merge: push list b to list a.
@@ -81,8 +90,13 @@ void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 // Res:
 // List a: 2 -> 3 -> 5 -> 7
 // List b: nil
-void	rs_merge(pnl_list **a, pnl_list **b)
+void	rs_merge(pnl_list **a, pnl_list **b, int skip)
 {
+	while (skip > 0)
+	{
+		pusha2b_pnloop(b, a);
+		skip--;
+	}
 	while ((*b) != NULL)
 	{
 		pusha2b_pnloop(b, a);
@@ -95,13 +109,14 @@ void	rs_merge(pnl_list **a, pnl_list **b)
 void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 {
 	unsigned int	i;
+	int s;
 
 	i = 0;
 	while ((is_sorted_list(*a, num) != 1) && (i < sizeof((*a)->content)
 			* CHAR_BIT))
 	{
-		rs_split(a, b, i, num);
-		rs_merge(a, b);
+		s = rs_split(a, b, i, num);
+		rs_merge(a, b, s);
 		i++;
 	}
 }
