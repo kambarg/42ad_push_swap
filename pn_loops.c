@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/27 01:48:54 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/27 09:54:12 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,20 +28,23 @@ pnl_list	*pnl_new(int content, int index)
 }
 
 // Delete one node from the pn_loop
-pnl_list *pnl_del(pnl_list *lst)
+pnl_list	*pnl_del(pnl_list *lst)
 {
-	 if (lst == lst->next) {
-        lst = NULL;
-    } else {
-        lst->prev->next = lst->next;
-        lst->next->prev = lst->prev;
-        lst = lst->next;
-    }
-	return(lst);
+	if (lst == lst->next)
+	{
+		lst = NULL;
+	}
+	else
+	{
+		lst->prev->next = lst->next;
+		lst->next->prev = lst->prev;
+		lst = lst->next;
+	}
+	return (lst);
 }
 
 // Fill pn_loop with input parameters starting from the last param
-pnl_list *fill_pnloop(unsigned long size, char *nums[])
+pnl_list	*fill_pnloop(unsigned long size, char *nums[])
 {
 	pnl_list	*new;
 	pnl_list	*head;
@@ -49,7 +52,7 @@ pnl_list *fill_pnloop(unsigned long size, char *nums[])
 	head = NULL;
 	while (size > 0)
 	{
-		new = pnl_new(ft_atoi(nums[size]), size-1);
+		new = pnl_new(ft_atoi(nums[size]), size - 1);
 		if (head != NULL)
 		{
 			new->prev = head->prev;
@@ -64,13 +67,13 @@ pnl_list *fill_pnloop(unsigned long size, char *nums[])
 }
 
 // indexing nodes 0, 1, ... starting from the minimal input param
-void reindex_pnloop(unsigned long size, pnl_list *a)
+void	reindex_pnloop(unsigned long size, pnl_list *a)
 {
-	int cmin;
-	int pmin;
-	unsigned long i;
-	unsigned long j;
-	
+	int				cmin;
+	int				pmin;
+	unsigned long	i;
+	unsigned long	j;
+
 	i = 0;
 	cmin = INT_MAX;
 	pmin = INT_MIN;
@@ -83,7 +86,7 @@ void reindex_pnloop(unsigned long size, pnl_list *a)
 			{
 				cmin = a->content;
 				a->index = i;
-			}			
+			}
 			a = a->next;
 			j++;
 		}
@@ -91,17 +94,17 @@ void reindex_pnloop(unsigned long size, pnl_list *a)
 		cmin = INT_MAX;
 		i++;
 	}
-}	
+}
 
 // Print nodes indexes of the pnl loop
-//void print_ind(pnl_list *head) 
+// void print_ind(pnl_list *head)
 //{
 //    pnl_list *tmp;
-	
+
 //	if (head == NULL)
 //	{
 //		printf("nil\n");
-//		return;
+//		return ;
 //	}
 //	tmp = head;
 //	while (tmp->next != head)
@@ -114,14 +117,14 @@ void reindex_pnloop(unsigned long size, pnl_list *a)
 //}
 
 // Print nodes contents of the pnl loop
-//void print_pnloop(pnl_list *head) 
+// void print_pnloop(pnl_list *head)
 //{
 //    pnl_list *tmp;
-	
+
 //	if (head == NULL)
 //	{
 //		printf("nil\n");
-//		return;
+//		return ;
 //	}
 //	tmp = head;
 //	while (tmp->next != head)

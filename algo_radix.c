@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:53:23 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/27 01:53:27 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/27 09:52:15 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 // Bubble sort to check if the list is already sorted, comlexity O(n)
 // true = 1, false = 0
-bool is_sorted_list(pnl_list *list, unsigned long num)
+bool	is_sorted_list(pnl_list *list, unsigned long num)
 {
 	bool	is_sorted;
 
@@ -30,10 +30,10 @@ bool is_sorted_list(pnl_list *list, unsigned long num)
 }
 
 // Radix sort (applied to indexes, not input nums in contents!)
-// Step 0. Check if all elements have current bit == 0. Then no split required 
+// Step 0. Check if all elements have current bit == 0. Then no split required
 // comlexity O(n)
 // true = 1, false = 0
-bool is_all_0(pnl_list *list,  int bit, unsigned long num)
+bool	is_all_0(pnl_list *list, int bit, unsigned long num)
 {
 	bool	is_0s;
 
@@ -48,7 +48,7 @@ bool is_all_0(pnl_list *list,  int bit, unsigned long num)
 	return (is_0s);
 }
 
-// Step 1. Sort by bit: 0 goes to list b, 1 rotates to the end of list a. 
+// Step 1. Sort by bit: 0 goes to list b, 1 rotates to the end of list a.
 // Skip split if all elements have current bit == 0
 // List a: 3 5 2 7
 // List b: nil
@@ -58,7 +58,7 @@ bool is_all_0(pnl_list *list,  int bit, unsigned long num)
 void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 {
 	if (is_all_0(*a, bit, num) == 1)
-		return;
+		return ;
 	while (num > 0)
 	{
 		if (((((*a)->index) >> bit) & 1) == 1)
@@ -67,7 +67,7 @@ void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 			write(1, "ra\n", 3);
 		}
 		else
-		{			
+		{
 			pusha2b_pnloop(a, b);
 			write(1, "pb\n", 3);
 		}
@@ -75,7 +75,7 @@ void	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 	}
 }
 
-// Step 2. Merge: push list b to list a. 
+// Step 2. Merge: push list b to list a.
 // List a: 3 -> 5 -> 7
 // List b: 2
 // Res:
@@ -94,10 +94,11 @@ void	rs_merge(pnl_list **a, pnl_list **b)
 // Sizeof int in bits: sizeof(list->content) * CHAR_BIT  => 32-bit
 void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 {
-	unsigned int i;
-	
+	unsigned int	i;
+
 	i = 0;
-	while ((is_sorted_list(*a, num) != 1) && (i < sizeof((*a)->content) * CHAR_BIT))
+	while ((is_sorted_list(*a, num) != 1) && (i < sizeof((*a)->content)
+			* CHAR_BIT))
 	{
 		rs_split(a, b, i, num);
 		rs_merge(a, b);
