@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/07 07:01:06 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/16 13:15:05 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/27 11:50:49 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 long	ft_atoi(const char *str)
 {
-	int	i;
+	int		i;
 	long	sign;
 	long	result;
 
