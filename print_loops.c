@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 07:34:03 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 07:34:44 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 07:42:05 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 #include <stdio.h>
 
 // Print nodes indexes of the pnl loop
-void print_ind(pnl_list *head)
+void	print_ind(pnl_list *head)
 {
-   pnl_list *tmp;
+	pnl_list	*tmp;
 
 	if (head == NULL)
 	{
@@ -34,9 +34,9 @@ void print_ind(pnl_list *head)
 }
 
 // Print nodes contents of the pnl loop
-void print_pnloop(pnl_list *head)
+void	print_pnloop(pnl_list *head)
 {
-   pnl_list *tmp;
+	pnl_list	*tmp;
 
 	if (head == NULL)
 	{

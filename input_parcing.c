@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:10:39 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/27 09:53:46 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 07:41:37 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,18 +52,21 @@ bool	is_dup_outr(unsigned long size, char *nums[])
 	return (0);
 }
 
+// Start from k = 1 to skip the program name
+// if is_num false => correct_input false
+// if found dup or outofrange value => correct_input false
 bool	correct_input(unsigned long count, char *params[])
 {
 	unsigned long	k;
 
-	k = 1; // Start from 1 to skip the program name
+	k = 1;
 	while (k < count)
 	{
-		if (is_num(params[k]) == 0) // is_num false
-			return (0);             // correct_input false
+		if (is_num(params[k]) == 0)
+			return (0);
 		k++;
 	}
-	if (is_dup_outr(count, params) == 1) // found dup or outofrange value
-		return (0);                      // correct_input false
+	if (is_dup_outr(count, params) == 1)
+		return (0);
 	return (1);
 }

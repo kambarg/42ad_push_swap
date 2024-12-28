@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:53:23 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/27 19:09:11 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 07:38:38 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,8 @@ bool	is_all_0(pnl_list *list, int bit, unsigned long num)
 // List b: 2
 int	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 {
-	int save;
-	
+	int	save;
+
 	save = 0;
 	if (is_all_0(*a, bit, num) == 1)
 		return (0);
@@ -70,7 +70,7 @@ int	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 			{
 				write(1, "pb\n", 3);
 				save--;
-			}				
+			}
 			*a = rotate_pnloop(*a);
 			write(1, "ra\n", 3);
 		}
@@ -109,7 +109,7 @@ void	rs_merge(pnl_list **a, pnl_list **b, int skip)
 void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
 {
 	unsigned int	i;
-	int s;
+	int				s;
 
 	i = 0;
 	while ((is_sorted_list(*a, num) != 1) && (i < sizeof((*a)->content)

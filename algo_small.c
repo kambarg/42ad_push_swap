@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:53:36 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 07:30:34 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 07:38:47 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void	list5_split(pnl_list **a, pnl_list **b, int ind)
 void	list5_sort(pnl_list **a, pnl_list **b, unsigned long num)
 {
 	if (num != 5 || is_sorted_list(*a, num) == 1)
-		return;
+		return ;
 	list5_split(a, b, 0);
 	list5_split(a, b, 1);
 	list3_sort(a, 2);
