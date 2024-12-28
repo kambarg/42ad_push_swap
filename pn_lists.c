@@ -6,18 +6,18 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 07:39:03 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 16:53:52 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-// Create new node for pn_loop
-pnl_list	*pnl_new(int content, int index)
+// Create new node for pn_list
+t_pnlist	*pnl_new(int content, int index)
 {
-	pnl_list	*n;
+	t_pnlist	*n;
 
-	n = (pnl_list *)malloc(sizeof(pnl_list));
+	n = (t_pnlist *)malloc(sizeof(t_pnlist));
 	if (!n)
 		return (NULL);
 	n->content = content;
@@ -27,8 +27,8 @@ pnl_list	*pnl_new(int content, int index)
 	return (n);
 }
 
-// Delete one node from the pn_loop
-pnl_list	*pnl_del(pnl_list *lst)
+// Delete one node from the pn_list
+t_pnlist	*pnl_del(t_pnlist *lst)
 {
 	if (lst == lst->next)
 	{
@@ -43,11 +43,11 @@ pnl_list	*pnl_del(pnl_list *lst)
 	return (lst);
 }
 
-// Fill pn_loop with input parameters starting from the last param
-pnl_list	*fill_pnloop(unsigned long size, char *nums[])
+// Fill pn_list with input parameters starting from the last param
+t_pnlist	*fill_pnlist(unsigned long size, char *nums[])
 {
-	pnl_list	*new;
-	pnl_list	*head;
+	t_pnlist	*new;
+	t_pnlist	*head;
 
 	head = NULL;
 	while (size > 0)
@@ -67,7 +67,7 @@ pnl_list	*fill_pnloop(unsigned long size, char *nums[])
 }
 
 // indexing nodes 0, 1, ... starting from the minimal input param
-void	reindex_pnloop(unsigned long size, pnl_list *a)
+void	reindex_pnlist(unsigned long size, t_pnlist *a)
 {
 	int				cmin;
 	int				pmin;

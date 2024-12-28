@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:54:27 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 07:36:05 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 16:56:55 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,7 @@
 # define PUSH_SWAP_H
 
 # include "libft/libft.h" // Relative path to libft.h
-# include <limits.h>      // INT_MAX, INT_MIN
-# include <limits.h>      // MAX_INT, MIN_INT, CHAR_BIT
+# include <limits.h>      // INT_MAX, INT_MIN, CHAR_BIT
 # include <stdbool.h>     // For boolean variable with values true/false <=> 1/0
 # include <stdlib.h>      // malloc, free, exit, NULL
 # include <unistd.h>      // read, write
@@ -26,21 +25,21 @@ typedef struct l_list
 	int				index;
 	struct l_list	*prev;
 	struct l_list	*next;
-}					pnl_list;
+}					t_pnlist;
 
 bool		correct_input(unsigned long count, char *params[]);
-pnl_list	*pnl_new(int content, int index);
-pnl_list	*pnl_del(pnl_list *lst);
-pnl_list	*fill_pnloop(unsigned long size, char *nums[]);
-void		pusha2b_pnloop(pnl_list **a, pnl_list **b);
-pnl_list	*rotate_pnloop(pnl_list *a);
-pnl_list	*revrotate_pnloop(pnl_list *a);
-pnl_list	*swap2top_pnloop(pnl_list *a);
-bool		is_sorted_list(pnl_list *lst, unsigned long count);
-void		reindex_pnloop(unsigned long size, pnl_list *a);
-void		radix_sort(pnl_list **a, pnl_list **b, unsigned long num);
-void		list3_sort(pnl_list **a, int num);
-void		list5_sort(pnl_list **a, pnl_list **b, unsigned long num);
-void		print_ind(pnl_list *head);
-void		print_pnloop(pnl_list *head);
+t_pnlist	*pnl_new(int content, int index);
+t_pnlist	*pnl_del(t_pnlist *lst);
+t_pnlist	*fill_pnlist(unsigned long size, char *nums[]);
+void		pusha2b_pnlist(t_pnlist **a, t_pnlist **b);
+t_pnlist	*rotate_pnlist(t_pnlist *a);
+t_pnlist	*revrotate_pnlist(t_pnlist *a);
+t_pnlist	*swap2top_pnlist(t_pnlist *a);
+bool		is_sorted_list(t_pnlist *lst, unsigned long count);
+void		reindex_pnlist(unsigned long size, t_pnlist *a);
+void		radix_sort(t_pnlist **a, t_pnlist **b, unsigned long num);
+void		list3_sort(t_pnlist **a, int num);
+void		list5_sort(t_pnlist **a, t_pnlist **b, unsigned long num);
+void		print_ind(t_pnlist *head);
+void		print_pnlist(t_pnlist *head);
 #endif

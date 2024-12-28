@@ -6,17 +6,17 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 07:34:03 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 07:42:05 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 16:53:52 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include <stdio.h>
 
-// Print nodes indexes of the pnl loop
-void	print_ind(pnl_list *head)
+// Print nodes indexes of the pnl list
+void	print_ind(t_pnlist *head)
 {
-	pnl_list	*tmp;
+	t_pnlist	*tmp;
 
 	if (head == NULL)
 	{
@@ -30,13 +30,13 @@ void	print_ind(pnl_list *head)
 		tmp = tmp->next;
 	}
 	printf("%d -> ", tmp->index);
-	printf("loop\n");
+	printf("list\n");
 }
 
-// Print nodes contents of the pnl loop
-void	print_pnloop(pnl_list *head)
+// Print nodes contents of the pnl list
+void	print_pnlist(t_pnlist *head)
 {
-	pnl_list	*tmp;
+	t_pnlist	*tmp;
 
 	if (head == NULL)
 	{
@@ -50,5 +50,5 @@ void	print_pnloop(pnl_list *head)
 		tmp = tmp->next;
 	}
 	printf("%d -> ", tmp->content);
-	printf("loop\n");
+	printf("list\n");
 }

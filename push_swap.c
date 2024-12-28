@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 07:47:26 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 16:53:52 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 // sort list by indexes
 void	push_swap(unsigned long count, char *params[])
 {
-	pnl_list	*a;
-	pnl_list	*b;
+	t_pnlist	*a;
+	t_pnlist	*b;
 
 	if (count == 0)
 		exit(0);
@@ -29,9 +29,9 @@ void	push_swap(unsigned long count, char *params[])
 		write(1, "Error\n", 6);
 		exit(1);
 	}
-	a = fill_pnloop(count, params);
+	a = fill_pnlist(count, params);
 	b = NULL;
-	reindex_pnloop(count, a);
+	reindex_pnlist(count, a);
 	if (count == 3)
 		list3_sort(&a, 0);
 	else if (count == 5)

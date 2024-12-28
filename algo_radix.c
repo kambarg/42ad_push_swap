@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:53:23 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 07:38:38 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 16:53:52 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 // Bubble sort to check if the list is already sorted, comlexity O(n)
 // true = 1, false = 0
-bool	is_sorted_list(pnl_list *list, unsigned long num)
+bool	is_sorted_list(t_pnlist *list, unsigned long num)
 {
 	bool	is_sorted;
 
@@ -33,7 +33,7 @@ bool	is_sorted_list(pnl_list *list, unsigned long num)
 // Step 0. Check if all elements have current bit == 0. Then no split required
 // comlexity O(n)
 // true = 1, false = 0
-bool	is_all_0(pnl_list *list, int bit, unsigned long num)
+bool	is_all_0(t_pnlist *list, int bit, unsigned long num)
 {
 	bool	is_0s;
 
@@ -55,7 +55,7 @@ bool	is_all_0(pnl_list *list, int bit, unsigned long num)
 // Res:
 // List a: 3 -> 5 -> 7
 // List b: 2
-int	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
+int	rs_split(t_pnlist **a, t_pnlist **b, int bit, unsigned long num)
 {
 	int	save;
 
@@ -71,12 +71,12 @@ int	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 				write(1, "pb\n", 3);
 				save--;
 			}
-			*a = rotate_pnloop(*a);
+			*a = rotate_pnlist(*a);
 			write(1, "ra\n", 3);
 		}
 		else
 		{
-			pusha2b_pnloop(a, b);
+			pusha2b_pnlist(a, b);
 			save++;
 		}
 		num--;
@@ -90,23 +90,23 @@ int	rs_split(pnl_list **a, pnl_list **b, int bit, unsigned long num)
 // Res:
 // List a: 2 -> 3 -> 5 -> 7
 // List b: nil
-void	rs_merge(pnl_list **a, pnl_list **b, int skip)
+void	rs_merge(t_pnlist **a, t_pnlist **b, int skip)
 {
 	while (skip > 0)
 	{
-		pusha2b_pnloop(b, a);
+		pusha2b_pnlist(b, a);
 		skip--;
 	}
 	while ((*b) != NULL)
 	{
-		pusha2b_pnloop(b, a);
+		pusha2b_pnlist(b, a);
 		write(1, "pa\n", 3);
 	}
 }
 
 // Step 3. Apply split - merge bit by bit to all bits from 0 to 32
 // Sizeof int in bits: sizeof(list->content) * CHAR_BIT  => 32-bit
-void	radix_sort(pnl_list **a, pnl_list **b, unsigned long num)
+void	radix_sort(t_pnlist **a, t_pnlist **b, unsigned long num)
 {
 	unsigned int	i;
 	int				s;
