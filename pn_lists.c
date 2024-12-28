@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pn_loops.c                                         :+:      :+:    :+:   */
+/*   pn_lists.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 16:53:52 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 17:29:12 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ void	reindex_pnlist(unsigned long size, t_pnlist *a)
 		j = 0;
 		while (j < size)
 		{
-			if (a->content < cmin && a->content > pmin)
+			if (a->content <= cmin && a->content > pmin)
 			{
 				cmin = a->content;
 				a->index = i;
