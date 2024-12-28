@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/27 09:54:19 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 07:29:50 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	push_swap(unsigned long count, char *params[])
 	// printf("Rein a: ");
 	// print_ind(a);
 	if (count == 3)
-		list3_sort(&a, count);
+		list3_sort(&a, 0);
 	else if (count == 5)
 		list5_sort(&a, &b, count);
 	else

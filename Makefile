@@ -12,7 +12,8 @@ SOURCES = \
 				pn_loops.c \
 				ops.c \
 				algo_radix.c \
-				algo_small.c
+				algo_small.c \
+				print_loops.c
 
 OBJECTS = $(SOURCES:.c=.o)
 

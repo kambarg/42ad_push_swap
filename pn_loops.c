@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/27 09:54:12 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 07:33:38 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,43 +95,3 @@ void	reindex_pnloop(unsigned long size, pnl_list *a)
 		i++;
 	}
 }
-
-// Print nodes indexes of the pnl loop
-// void print_ind(pnl_list *head)
-//{
-//    pnl_list *tmp;
-
-//	if (head == NULL)
-//	{
-//		printf("nil\n");
-//		return ;
-//	}
-//	tmp = head;
-//	while (tmp->next != head)
-//	{
-//		printf("%d -> ", tmp->index);
-//		tmp = tmp->next;
-//	}
-//	printf("%d -> ", tmp->index);
-//	printf("loop\n");
-//}
-
-// Print nodes contents of the pnl loop
-// void print_pnloop(pnl_list *head)
-//{
-//    pnl_list *tmp;
-
-//	if (head == NULL)
-//	{
-//		printf("nil\n");
-//		return ;
-//	}
-//	tmp = head;
-//	while (tmp->next != head)
-//	{
-//		printf("%d -> ", tmp->content);
-//		tmp = tmp->next;
-//	}
-//	printf("%d -> ", tmp->content);
-//	printf("loop\n");
-//}
