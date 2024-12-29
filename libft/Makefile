@@ -3,7 +3,11 @@ NAME = libft.a
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
-SOURCES = ft_atoi.c
+SOURCES = \
+		ft_atoi.c \
+		ft_split.c \
+		ft_strlen.c
+
 
 #BSOURCES = \
 #		ft_lstnew.c \
