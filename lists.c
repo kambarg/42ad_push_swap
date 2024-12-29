@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   pn_lists.c                                         :+:      :+:    :+:   */
+/*   lists.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 19:09:15 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/29 13:58:23 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,9 @@ t_pnlist	*pnl_new(int content, int index)
 // Delete one node from the pn_list
 t_pnlist	*pnl_del(t_pnlist *lst)
 {
+	t_pnlist	*tmp;
+
+	tmp = lst;
 	if (lst == lst->next)
 	{
 		lst = NULL;
@@ -40,7 +43,19 @@ t_pnlist	*pnl_del(t_pnlist *lst)
 		lst->next->prev = lst->prev;
 		lst = lst->next;
 	}
+	tmp->content = 0;
+	tmp->index = 0;
+	tmp->prev = tmp;
+	tmp->next = tmp;
+	free(tmp);
 	return (lst);
+}
+
+// Delete pn_list and free allocated memory
+void	del_pnlist(t_pnlist **lst)
+{
+	while ((*lst) != NULL)
+		*lst = pnl_del(*lst);
 }
 
 // Fill pn_list with input parameters starting from the last param
@@ -64,52 +79,4 @@ t_pnlist	*fill_pnlist(unsigned long size, char *nums[])
 		size--;
 	}
 	return (head);
-}
-
-bool	find_int_min(unsigned long size, t_pnlist *a)
-{
-	bool	i;
-
-	i = 0;
-	while (size > 0)
-	{
-		if (a->content == INT_MIN)
-		{
-			a->index = 0;
-			i = 1;
-		}
-		a = a->next;
-		size--;
-	}
-	return (i);
-}
-
-// indexing nodes 0, 1, ... starting from the minimal input param
-void	reindex_pnlist(unsigned long size, t_pnlist *a)
-{
-	int				cmin;
-	int				pmin;
-	unsigned long	i;
-	unsigned long	j;
-
-	i = find_int_min(size, a);
-	cmin = INT_MAX;
-	pmin = INT_MIN;
-	while (i < size)
-	{
-		j = 0;
-		while (j < size)
-		{
-			if ((a->content <= cmin) && (a->content > pmin))
-			{
-				cmin = a->content;
-				a->index = i;
-			}
-			a = a->next;
-			j++;
-		}
-		pmin = cmin;
-		cmin = INT_MAX;
-		i++;
-	}
 }

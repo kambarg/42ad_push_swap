@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 18:53:48 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/29 13:42:43 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 // fill list a with input params, list b is null
 // indexing nodes 0, 1, ... starting from the minimal input param
 // sort list by indexes
+// delete lists a, b and free allocated memory
 void	push_swap(unsigned long count, char *params[])
 {
 	t_pnlist	*a;
@@ -38,6 +39,8 @@ void	push_swap(unsigned long count, char *params[])
 		list5_sort(&a, &b, count);
 	else
 		radix_sort(&a, &b, count);
+	del_pnlist(&a);
+	del_pnlist(&b);
 }
 
 int	main(int argc, char *argv[])

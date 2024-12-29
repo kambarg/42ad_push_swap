@@ -9,11 +9,12 @@ LIBFT = $(LIBFT_DIR)/libft.a
 SOURCES = \
 				push_swap.c \
 				input_parcing.c \
-				pn_lists.c \
+				lists.c \
+				lists_index.c \
+				lists_print.c \
 				ops.c \
 				algo_radix.c \
-				algo_small.c \
-				print_lists.c
+				algo_small.c
 
 OBJECTS = $(SOURCES:.c=.o)
 

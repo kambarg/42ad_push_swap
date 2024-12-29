@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 18:48:47 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 16:53:52 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/29 13:51:30 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	pusha2b_pnlist(t_pnlist **a, t_pnlist **b)
 		return ;
 	}
 	tmp = *b;
-	*b = *a;
+	*b = pnl_new((*a)->content, (*a)->index);
 	*a = pnl_del(*a);
 	(*b)->next = tmp;
 	(*b)->prev = tmp->prev;

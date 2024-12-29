@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:54:27 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 16:56:55 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/28 20:39:08 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ bool		correct_input(unsigned long count, char *params[]);
 t_pnlist	*pnl_new(int content, int index);
 t_pnlist	*pnl_del(t_pnlist *lst);
 t_pnlist	*fill_pnlist(unsigned long size, char *nums[]);
+void		del_pnlist(t_pnlist **lst);
 void		pusha2b_pnlist(t_pnlist **a, t_pnlist **b);
 t_pnlist	*rotate_pnlist(t_pnlist *a);
 t_pnlist	*revrotate_pnlist(t_pnlist *a);
