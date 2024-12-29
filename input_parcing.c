@@ -6,11 +6,12 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:10:39 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 07:41:37 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/29 23:38:58 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
 bool	is_num(char *str)
 {
@@ -29,6 +30,50 @@ bool	is_num(char *str)
 		return (1);
 	return (0);
 }
+
+//bool	is_outr(unsigned long size, char *nums[])
+//{
+//	int	i;
+
+//	i = size;
+//	while (i > 0)
+//	{
+//		if (ft_atoi(nums[i]) > INT_MAX || ft_atoi(nums[i]) < INT_MIN)
+//			return (1);
+//		i--;
+//	}
+//	return (0);
+//}
+
+//bool	correct_input(unsigned long count, char *params[])
+//{
+//	unsigned long	k;
+//	int				j;
+//	int				wcount;
+//	char			***words=NULL;
+	
+//	wcount = 0;
+//	k = 1;
+//	while (k <= count)
+//	{
+//		j = 0;
+//		words[k] = ft_split(params[k], ' ');
+//		while (words[k][j] != NULL)
+//		{
+//			if (is_num(words[k][j]) == 0)
+//				return (0);
+//			else if (ft_atoi(words[k][j]) > INT_MAX) 
+//				return (0);
+//			else if (ft_atoi(words[k][j]) < INT_MIN)
+//				return (0);
+//			printf("param %d: %s\n", wcount, words[k][j]);
+//			j++;
+//			wcount++;
+//		}
+//		k++;
+//	}
+//	return (1);
+//}
 
 bool	is_dup_outr(unsigned long size, char *nums[])
 {
@@ -52,9 +97,6 @@ bool	is_dup_outr(unsigned long size, char *nums[])
 	return (0);
 }
 
-// Start from k = 1 to skip the program name
-// if is_num false => correct_input false
-// if found dup or outofrange value => correct_input false
 bool	correct_input(unsigned long count, char *params[])
 {
 	unsigned long	k;
