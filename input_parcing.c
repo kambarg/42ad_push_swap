@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:10:39 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/29 23:38:58 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/29 21:56:04 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,35 +45,35 @@ bool	is_num(char *str)
 //	return (0);
 //}
 
-//bool	correct_input(unsigned long count, char *params[])
-//{
-//	unsigned long	k;
-//	int				j;
-//	int				wcount;
-//	char			***words=NULL;
+bool	correct_input(unsigned long count, char *params[])
+{
+	unsigned long	k;
+	int				j;
+	int				wcount;
+	char			**words=NULL;
 	
-//	wcount = 0;
-//	k = 1;
-//	while (k <= count)
-//	{
-//		j = 0;
-//		words[k] = ft_split(params[k], ' ');
-//		while (words[k][j] != NULL)
-//		{
-//			if (is_num(words[k][j]) == 0)
-//				return (0);
-//			else if (ft_atoi(words[k][j]) > INT_MAX) 
-//				return (0);
-//			else if (ft_atoi(words[k][j]) < INT_MIN)
-//				return (0);
-//			printf("param %d: %s\n", wcount, words[k][j]);
-//			j++;
-//			wcount++;
-//		}
-//		k++;
-//	}
-//	return (1);
-//}
+	wcount = 0;
+	k = 1;
+	while (k <= count)
+	{
+		j = 0;
+		words = ft_split(params[k], ' ');
+		while (words[j] != NULL)
+		{
+			if (is_num(words[j]) == 0)
+				return (0);
+			else if (ft_atoi(words[j]) > INT_MAX) 
+				return (0);
+			else if (ft_atoi(words[j]) < INT_MIN)
+				return (0);
+			printf("param %d: %s\n", wcount, words[j]);
+			j++;
+			wcount++;
+		}
+		k++;
+	}
+	return (1);
+}
 
 bool	is_dup_outr(unsigned long size, char *nums[])
 {
@@ -97,18 +97,39 @@ bool	is_dup_outr(unsigned long size, char *nums[])
 	return (0);
 }
 
-bool	correct_input(unsigned long count, char *params[])
-{
-	unsigned long	k;
+// bool	correct_input(unsigned long count, char *params[])
+// {
+// 	unsigned long	k;
 
-	k = 1;
-	while (k < count)
+// 	k = 1;
+// 	while (k < count)
+// 	{
+// 		if (is_num(params[k]) == 0)
+// 			return (0);
+// 		k++;
+// 	}
+// 	if (is_dup_outr(count, params) == 1)
+// 		return (0);
+// 	return (1);
+// }
+
+int is_there_duplicates(t_pnlist *a)
+{
+	t_pnlist *cur = a;
+	t_pnlist *cur2 = NULL;
+
+	while (cur != a->prev)
 	{
-		if (is_num(params[k]) == 0)
-			return (0);
-		k++;
-	}
-	if (is_dup_outr(count, params) == 1)
-		return (0);
-	return (1);
+		cur2 = cur->next;
+		while (cur2 != a)
+		{	
+			if (cur->content == cur2->content)
+			{
+				return 1;
+			}
+			cur2 = cur2->next;
+		}
+		cur = cur->next;
+	} 
+	return 0;	
 }

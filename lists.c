@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/29 13:58:23 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/29 21:42:46 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,24 +58,45 @@ void	del_pnlist(t_pnlist **lst)
 		*lst = pnl_del(*lst);
 }
 
+int my_len(char** a)
+{
+	int r = 0;
+	while (a[r] != NULL)
+	{
+		r++;		
+	}
+	return r; 
+}
+
+
 // Fill pn_list with input parameters starting from the last param
 t_pnlist	*fill_pnlist(unsigned long size, char *nums[])
 {
 	t_pnlist	*new;
 	t_pnlist	*head;
+	char	**words=NULL;
+	int j;
+	char *cur;
 
 	head = NULL;
 	while (size > 0)
 	{
-		new = pnl_new(ft_atoi(nums[size]), size - 1);
-		if (head != NULL)
+		words = ft_split(nums[size], ' ');
+		j = my_len(words);
+		while (j > 0)
 		{
-			new->prev = head->prev;
-			(head->prev)->next = new;
-			new->next = head;
-			head->prev = new;
+			cur = words[j-1];
+			new = pnl_new(ft_atoi(cur), -1);
+			if (head != NULL)
+			{
+				new->prev = head->prev;
+				(head->prev)->next = new;
+				new->next = head;
+				head->prev = new;
+			}
+			head = new;
+			j--;
 		}
-		head = new;
 		size--;
 	}
 	return (head);

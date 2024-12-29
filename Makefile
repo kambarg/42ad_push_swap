@@ -1,7 +1,7 @@
 NAME = push_swap
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -g
 HEADERS = push_swap.h
 LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a

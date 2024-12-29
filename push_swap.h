@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:54:27 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 20:39:08 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/29 21:52:22 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,4 +43,5 @@ void		list3_sort(t_pnlist **a, int num);
 void		list5_sort(t_pnlist **a, t_pnlist **b, unsigned long num);
 void		print_ind(t_pnlist *head);
 void		print_pnlist(t_pnlist *head);
+int 		is_there_duplicates(t_pnlist *a);
 #endif
