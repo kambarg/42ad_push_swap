@@ -6,19 +6,36 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 20:27:21 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 20:28:47 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/30 19:27:08 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+long	count_nodes(t_pnlist *a)
+{
+	long 	count;
+	t_pnlist *cur;
+
+	count = 1;
+	cur = a;
+	while (cur != a->prev)
+	{
+		count++;
+		cur = cur->next;
+	}
+	return (count);
+}
+
 // edge case when list node = INT_MIN
-bool	find_int_min(unsigned long size, t_pnlist *a)
+bool	find_int_min(t_pnlist *a)
 {
 	bool	i;
+	long	j;
 
 	i = 0;
-	while (size > 0)
+	j = count_nodes(a);
+	while (j > 0)
 	{
 		if (a->content == INT_MIN)
 		{
@@ -26,7 +43,7 @@ bool	find_int_min(unsigned long size, t_pnlist *a)
 			i = 1;
 		}
 		a = a->next;
-		size--;
+		j--;
 	}
 	return (i);
 }
@@ -39,7 +56,7 @@ void	reindex_pnlist(unsigned long size, t_pnlist *a)
 	unsigned long	i;
 	unsigned long	j;
 
-	i = find_int_min(size, a);
+	i = find_int_min(a);
 	cmin = INT_MAX;
 	pmin = INT_MIN;
 	while (i < size)

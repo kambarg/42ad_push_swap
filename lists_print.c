@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_loops.c                                      :+:      :+:    :+:   */
+/*   lists_print.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 07:34:03 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 16:53:52 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/30 19:29:55 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	print_ind(t_pnlist *head)
 		tmp = tmp->next;
 	}
 	printf("%d -> ", tmp->index);
-	printf("list\n");
+	printf("loop\n");
 }
 
 // Print nodes contents of the pnl list
@@ -50,5 +50,5 @@ void	print_pnlist(t_pnlist *head)
 		tmp = tmp->next;
 	}
 	printf("%d -> ", tmp->content);
-	printf("list\n");
+	printf("loop\n");
 }
