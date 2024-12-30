@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/30 19:12:16 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/30 20:54:43 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,8 @@ void	del_pnlist(t_pnlist **lst)
 		*lst = pnl_del(*lst);
 }
 
-int	my_len(char **a)
+// Find the number of the last input parameter
+int	words_count(char **a)
 {
 	int	r;
 
@@ -71,7 +72,7 @@ int	my_len(char **a)
 }
 
 // Fill pn_list with input parameters starting from the last param
-t_pnlist	*fill_pnlist(unsigned long size, char *nums[])
+t_pnlist	*fill_pnlist(unsigned long count, char *nums[])
 {
 	t_pnlist	*new;
 	t_pnlist	*head;
@@ -81,10 +82,10 @@ t_pnlist	*fill_pnlist(unsigned long size, char *nums[])
 
 	words = NULL;
 	head = NULL;
-	while (size > 0)
+	while (count > 0)
 	{
-		words = ft_split(nums[size], ' ');
-		j = my_len(words);
+		words = ft_split(nums[count], ' ');
+		j = words_count(words);
 		while (j > 0)
 		{
 			cur = words[j - 1];
@@ -99,7 +100,7 @@ t_pnlist	*fill_pnlist(unsigned long size, char *nums[])
 			head = new;
 			j--;
 		}
-		size--;
+		count--;
 	}
 	return (head);
 }

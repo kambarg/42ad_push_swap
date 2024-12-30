@@ -6,12 +6,11 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:10:39 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/30 10:29:51 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/30 20:57:03 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 bool	is_num(char *str)
 {
@@ -49,11 +48,9 @@ bool	correct_input(unsigned long count, char *params[])
 {
 	unsigned long	k;
 	int				j;
-	int				wcount;
 	char			**words;
 
 	words = NULL;
-	wcount = 0;
 	k = 1;
 	while (k <= count)
 	{
@@ -67,9 +64,7 @@ bool	correct_input(unsigned long count, char *params[])
 				return (0);
 			else if (ft_atoi(words[j]) < INT_MIN)
 				return (0);
-			printf("param %d: %s\n", wcount, words[j]);
 			j++;
-			wcount++;
 		}
 		k++;
 	}
@@ -97,22 +92,6 @@ bool	is_dup_outr(unsigned long size, char *nums[])
 	}
 	return (0);
 }
-
-// bool	correct_input(unsigned long count, char *params[])
-// {
-// 	unsigned long	k;
-
-// 	k = 1;
-// 	while (k < count)
-// 	{
-// 		if (is_num(params[k]) == 0)
-// 			return (0);
-// 		k++;
-// 	}
-// 	if (is_dup_outr(count, params) == 1)
-// 		return (0);
-// 	return (1);
-// }
 
 int	is_there_duplicates(t_pnlist *a)
 {

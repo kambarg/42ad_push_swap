@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:54:27 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/30 19:28:23 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/30 19:52:43 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,23 +27,23 @@ typedef struct l_list
 	struct l_list	*next;
 }					t_pnlist;
 
-bool		correct_input(unsigned long count, char *params[]);
-t_pnlist	*pnl_new(int content, int index);
-t_pnlist	*pnl_del(t_pnlist *lst);
-t_pnlist	*fill_pnlist(unsigned long size, char *nums[]);
-void		del_pnlist(t_pnlist **lst);
-void		pusha2b_pnlist(t_pnlist **a, t_pnlist **b);
-t_pnlist	*rotate_pnlist(t_pnlist *a);
-t_pnlist	*revrotate_pnlist(t_pnlist *a);
-t_pnlist	*swap2top_pnlist(t_pnlist *a);
-bool		is_sorted_list(t_pnlist *lst, unsigned long count);
-void		reindex_pnlist(unsigned long size, t_pnlist *a);
-void		radix_sort(t_pnlist **a, t_pnlist **b, unsigned long num);
-void		list3_sort(t_pnlist **a, int num);
-void		list5_sort(t_pnlist **a, t_pnlist **b, unsigned long num);
-void		print_ind(t_pnlist *head);
-void		print_pnlist(t_pnlist *head);
-int			is_there_duplicates(t_pnlist *a);
-bool	find_int_min(t_pnlist *a);
-long	count_nodes(t_pnlist *a);
+bool				correct_input(unsigned long count, char *params[]);
+t_pnlist			*pnl_new(int content, int index);
+t_pnlist			*pnl_del(t_pnlist *lst);
+t_pnlist			*fill_pnlist(unsigned long size, char *nums[]);
+void				del_pnlist(t_pnlist **lst);
+void				pusha2b_pnlist(t_pnlist **a, t_pnlist **b);
+t_pnlist			*rotate_pnlist(t_pnlist *a);
+t_pnlist			*revrotate_pnlist(t_pnlist *a);
+t_pnlist			*swap2top_pnlist(t_pnlist *a);
+bool				is_sorted_list(t_pnlist *lst, unsigned long count);
+void				reindex_pnlist(unsigned long size, t_pnlist *a);
+void				radix_sort(t_pnlist **a, t_pnlist **b, unsigned long num);
+void				list3_sort(t_pnlist **a, int num);
+void				list5_sort(t_pnlist **a, t_pnlist **b, unsigned long num);
+void				print_ind(t_pnlist *head);
+void				print_pnlist(t_pnlist *head);
+int					is_there_duplicates(t_pnlist *a);
+bool				find_int_min(t_pnlist *a);
+long				count_nodes(t_pnlist *a);
 #endif

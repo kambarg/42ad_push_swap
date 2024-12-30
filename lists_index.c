@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 20:27:21 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/30 19:27:08 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/30 19:52:27 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 long	count_nodes(t_pnlist *a)
 {
-	long 	count;
-	t_pnlist *cur;
+	long		count;
+	t_pnlist	*cur;
 
 	count = 1;
 	cur = a;
