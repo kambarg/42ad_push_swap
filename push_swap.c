@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/29 21:45:36 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/30 10:24:18 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ void	push_swap(unsigned long count, char *params[])
 		write(1, "Error\n", 6);
 		exit(1);
 	}
-	
 	print_pnlist(a);
 	b = NULL;
 	reindex_pnlist(count, a);

@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:10:39 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/29 21:56:04 by gkambarb         ###   ########.fr       */
+/*   Updated: 2024/12/30 10:29:51 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ bool	is_num(char *str)
 	return (0);
 }
 
-//bool	is_outr(unsigned long size, char *nums[])
+// bool	is_outr(unsigned long size, char *nums[])
 //{
 //	int	i;
 
@@ -50,8 +50,9 @@ bool	correct_input(unsigned long count, char *params[])
 	unsigned long	k;
 	int				j;
 	int				wcount;
-	char			**words=NULL;
-	
+	char			**words;
+
+	words = NULL;
 	wcount = 0;
 	k = 1;
 	while (k <= count)
@@ -62,7 +63,7 @@ bool	correct_input(unsigned long count, char *params[])
 		{
 			if (is_num(words[j]) == 0)
 				return (0);
-			else if (ft_atoi(words[j]) > INT_MAX) 
+			else if (ft_atoi(words[j]) > INT_MAX)
 				return (0);
 			else if (ft_atoi(words[j]) < INT_MIN)
 				return (0);
@@ -113,23 +114,25 @@ bool	is_dup_outr(unsigned long size, char *nums[])
 // 	return (1);
 // }
 
-int is_there_duplicates(t_pnlist *a)
+int	is_there_duplicates(t_pnlist *a)
 {
-	t_pnlist *cur = a;
-	t_pnlist *cur2 = NULL;
+	t_pnlist	*cur;
+	t_pnlist	*cur2;
 
+	cur = a;
+	cur2 = NULL;
 	while (cur != a->prev)
 	{
 		cur2 = cur->next;
 		while (cur2 != a)
-		{	
+		{
 			if (cur->content == cur2->content)
 			{
-				return 1;
+				return (1);
 			}
 			cur2 = cur2->next;
 		}
 		cur = cur->next;
-	} 
-	return 0;	
+	}
+	return (0);
 }
