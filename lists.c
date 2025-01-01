@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/01 19:59:15 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/01 20:25:12 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,27 @@ t_pnlist	*pnl_del(t_pnlist *lst)
 	return (lst);
 }
 
+/*n static t_pnlist	*pnl_add(char **words, int j)
+{
+	char		*cur;
+	t_pnlist	*new;
+	t_pnlist	*head;
+	
+	head = NULL;
+	cur = words[j - 1];
+	new = pnl_new(ft_atoi(cur), -1);
+	if (head != NULL)
+	{
+		new->prev = head->prev;
+		(head->prev)->next = new;
+		(head->prev)->next = new;
+		new->next = head;
+		head->prev = new;
+	}
+	head = new;
+	return (new);
+}*/
+
 // Fill pn_list with input parameters starting from the last param
 t_pnlist	*fill_pnlist(unsigned long pcount, char *params[])
 {
@@ -77,6 +98,7 @@ t_pnlist	*fill_pnlist(unsigned long pcount, char *params[])
 				head->prev = new;
 			}
 			head = new;
+			//head = pnl_add(words, j);
 			j--;
 		}
 		pcount--;
