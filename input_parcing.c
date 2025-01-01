@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:10:39 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/30 20:57:03 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/01 17:48:56 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,32 +66,33 @@ bool	correct_input(unsigned long count, char *params[])
 				return (0);
 			j++;
 		}
+		free_words(words, words_count(words));
 		k++;
 	}
 	return (1);
 }
 
-bool	is_dup_outr(unsigned long size, char *nums[])
-{
-	int	i;
-	int	j;
+// bool	is_dup_outr(unsigned long size, char *nums[])
+// {
+// 	int	i;
+// 	int	j;
 
-	i = size;
-	while (i > 0)
-	{
-		if (ft_atoi(nums[i]) > INT_MAX || ft_atoi(nums[i]) < INT_MIN)
-			return (1);
-		j = i - 1;
-		while (j > 0)
-		{
-			if (ft_atoi(nums[i]) == ft_atoi(nums[j]))
-				return (1);
-			j--;
-		}
-		i--;
-	}
-	return (0);
-}
+// 	i = size;
+// 	while (i > 0)
+// 	{
+// 		if (ft_atoi(nums[i]) > INT_MAX || ft_atoi(nums[i]) < INT_MIN)
+// 			return (1);
+// 		j = i - 1;
+// 		while (j > 0)
+// 		{
+// 			if (ft_atoi(nums[i]) == ft_atoi(nums[j]))
+// 				return (1);
+// 			j--;
+// 		}
+// 		i--;
+// 	}
+// 	return (0);
+// }
 
 int	is_there_duplicates(t_pnlist *a)
 {

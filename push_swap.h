@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:54:27 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/30 19:52:43 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/01 17:49:35 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,4 +46,6 @@ void				print_pnlist(t_pnlist *head);
 int					is_there_duplicates(t_pnlist *a);
 bool				find_int_min(t_pnlist *a);
 long				count_nodes(t_pnlist *a);
+char				**free_words(char **words, int j);
+int					words_count(char **a);
 #endif

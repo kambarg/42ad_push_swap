@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/30 20:54:43 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/01 17:37:24 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,6 +71,17 @@ int	words_count(char **a)
 	return (r);
 }
 
+char	**free_words(char **words, int j)
+{
+	while (j > 0)
+	{
+		free(words[j - 1]);
+		j--;
+	}
+	free(words);
+	return (NULL);
+}
+
 // Fill pn_list with input parameters starting from the last param
 t_pnlist	*fill_pnlist(unsigned long count, char *nums[])
 {
@@ -101,6 +112,7 @@ t_pnlist	*fill_pnlist(unsigned long count, char *nums[])
 			j--;
 		}
 		count--;
+		free_words(words, words_count(words));
 	}
 	return (head);
 }

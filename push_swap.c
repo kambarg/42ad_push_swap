@@ -6,20 +6,20 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/30 20:20:58 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/01 18:14:33 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sort_pnlist(t_pnlist *a, t_pnlist *b, unsigned long size)
+void	sort_pnlist(t_pnlist **a, t_pnlist **b, unsigned long size)
 {
 	if (size == 3)
-		list3_sort(&a, 0);
+		list3_sort(a, 0);
 	else if (size == 5)
-		list5_sort(&a, &b, size);
+		list5_sort(a, b, size);
 	else
-		radix_sort(&a, &b, size);
+		radix_sort(a, b, size);
 }
 
 void	push_swap(unsigned long pcount, char *params[])
@@ -44,7 +44,7 @@ void	push_swap(unsigned long pcount, char *params[])
 	}
 	b = NULL;
 	reindex_pnlist(size, a);
-	sort_pnlist(a, b, size);
+	sort_pnlist(&a, &b, size);
 	del_pnlist(&a);
 	del_pnlist(&b);
 }
