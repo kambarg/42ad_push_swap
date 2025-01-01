@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:54:27 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/01 19:04:26 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/01 19:57:19 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,12 @@ typedef struct l_list
 	struct l_list	*next;
 }					t_pnlist;
 
-int					input_integers(unsigned long count, char *params[]);
+char				**free_words(char **words, int j);
+int					words_count(char **a);
+int					all_integers(unsigned long pcount, char *params[]);
 t_pnlist			*pnl_new(int content, int index);
 t_pnlist			*pnl_del(t_pnlist *lst);
-t_pnlist			*fill_pnlist(unsigned long size, char *nums[]);
+t_pnlist			*fill_pnlist(unsigned long pcount, char *paramss[]);
 void				del_pnlist(t_pnlist **lst);
 void				pusha2b_pnlist(t_pnlist **a, t_pnlist **b);
 t_pnlist			*rotate_pnlist(t_pnlist *a);
@@ -46,6 +48,4 @@ void				print_pnlist(t_pnlist *head);
 int					is_there_duplicates(t_pnlist *a);
 bool				find_int_min(t_pnlist *a);
 long				count_nodes(t_pnlist *a);
-char				**free_words(char **words, int j);
-int					words_count(char **a);
 #endif

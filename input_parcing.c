@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:10:39 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/01 19:00:14 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/01 19:54:11 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,30 @@ static int	is_num(char *str)
 	return (0);
 }
 
-int	input_integers(unsigned long count, char *params[])
+int	words_count(char **a)
+{
+	int	r;
+
+	r = 0;
+	while (a[r] != NULL)
+	{
+		r++;
+	}
+	return (r);
+}
+
+char	**free_words(char **words, int j)
+{
+	while (j > 0)
+	{
+		free(words[j - 1]);
+		j--;
+	}
+	free(words);
+	return (NULL);
+}
+
+int	all_integers(unsigned long pcount, char *params[])
 {
 	unsigned long	k;
 	int				j;
@@ -38,7 +61,7 @@ int	input_integers(unsigned long count, char *params[])
 
 	words = NULL;
 	k = 1;
-	while (k <= count)
+	while (k <= pcount)
 	{
 		j = 0;
 		words = ft_split(params[k], ' ');

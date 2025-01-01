@@ -6,13 +6,13 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/01 19:20:47 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/01 19:36:20 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	sort_pnlist(t_pnlist **a, t_pnlist **b, unsigned long size)
+static void	sort_pnlist(t_pnlist **a, t_pnlist **b, unsigned long size)
 {
 	if (size == 3)
 		list3_sort(a, 0);
@@ -30,19 +30,19 @@ int	push_swap(unsigned long pcount, char *params[])
 
 	if (pcount == 0)
 		return (0);
-	if (input_integers(pcount, params) == 0)
+	if (all_integers(pcount, params) == 0)
 	{
 		write(2, "Error\n", 6);
 		return (1);
 	}
 	a = fill_pnlist(pcount, params);
-	size = count_nodes(a);
 	if (is_there_duplicates(a))
 	{
 		write(2, "Error\n", 6);
 		return (1);
 	}
 	b = NULL;
+	size = count_nodes(a);
 	reindex_pnlist(size, a);
 	sort_pnlist(&a, &b, size);
 	del_pnlist(&a);
