@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/01 18:56:23 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/01 19:20:47 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,38 +22,38 @@ void	sort_pnlist(t_pnlist **a, t_pnlist **b, unsigned long size)
 		radix_sort(a, b, size);
 }
 
-void	push_swap(unsigned long pcount, char *params[])
+int	push_swap(unsigned long pcount, char *params[])
 {
 	t_pnlist	*a;
 	t_pnlist	*b;
 	long		size;
 
 	if (pcount == 0)
-		exit(0);
+		return (0);
 	if (input_integers(pcount, params) == 0)
 	{
-		write(1, "Error\n", 6);
-		exit(1);
+		write(2, "Error\n", 6);
+		return (1);
 	}
 	a = fill_pnlist(pcount, params);
 	size = count_nodes(a);
 	if (is_there_duplicates(a))
 	{
-		write(1, "Error\n", 6);
-		exit(1);
+		write(2, "Error\n", 6);
+		return (1);
 	}
 	b = NULL;
 	reindex_pnlist(size, a);
 	sort_pnlist(&a, &b, size);
 	del_pnlist(&a);
 	del_pnlist(&b);
+	return (0);
 }
 
 int	main(int argc, char *argv[])
 {
-	if (argc > 0)
-	{
-		push_swap(argc - 1, argv);
-	}
-	return (0);
+	if (push_swap(argc - 1, argv) != 0)
+		return (1);
+	else
+		return (0);
 }
