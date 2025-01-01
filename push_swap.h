@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:54:27 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/01 17:49:35 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/01 19:04:26 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ typedef struct l_list
 	struct l_list	*next;
 }					t_pnlist;
 
-bool				correct_input(unsigned long count, char *params[]);
+int					input_integers(unsigned long count, char *params[]);
 t_pnlist			*pnl_new(int content, int index);
 t_pnlist			*pnl_del(t_pnlist *lst);
 t_pnlist			*fill_pnlist(unsigned long size, char *nums[]);

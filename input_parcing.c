@@ -6,13 +6,13 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:10:39 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/01 17:48:56 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/01 19:00:14 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-bool	is_num(char *str)
+static int	is_num(char *str)
 {
 	int	j;
 
@@ -30,21 +30,7 @@ bool	is_num(char *str)
 	return (0);
 }
 
-// bool	is_outr(unsigned long size, char *nums[])
-//{
-//	int	i;
-
-//	i = size;
-//	while (i > 0)
-//	{
-//		if (ft_atoi(nums[i]) > INT_MAX || ft_atoi(nums[i]) < INT_MIN)
-//			return (1);
-//		i--;
-//	}
-//	return (0);
-//}
-
-bool	correct_input(unsigned long count, char *params[])
+int	input_integers(unsigned long count, char *params[])
 {
 	unsigned long	k;
 	int				j;
@@ -71,28 +57,6 @@ bool	correct_input(unsigned long count, char *params[])
 	}
 	return (1);
 }
-
-// bool	is_dup_outr(unsigned long size, char *nums[])
-// {
-// 	int	i;
-// 	int	j;
-
-// 	i = size;
-// 	while (i > 0)
-// 	{
-// 		if (ft_atoi(nums[i]) > INT_MAX || ft_atoi(nums[i]) < INT_MIN)
-// 			return (1);
-// 		j = i - 1;
-// 		while (j > 0)
-// 		{
-// 			if (ft_atoi(nums[i]) == ft_atoi(nums[j]))
-// 				return (1);
-// 			j--;
-// 		}
-// 		i--;
-// 	}
-// 	return (0);
-// }
 
 int	is_there_duplicates(t_pnlist *a)
 {

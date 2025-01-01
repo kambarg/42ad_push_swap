@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/01 18:14:33 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/01 18:56:23 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	push_swap(unsigned long pcount, char *params[])
 
 	if (pcount == 0)
 		exit(0);
-	if (correct_input(pcount, params) == 0)
+	if (input_integers(pcount, params) == 0)
 	{
 		write(1, "Error\n", 6);
 		exit(1);
