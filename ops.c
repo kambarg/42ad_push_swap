@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 18:48:47 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 07:35:20 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 07:52:01 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,30 +36,31 @@ void	pusha2b_pnlist(t_pnlist **a, t_pnlist **b)
 }
 
 // Rotate all nodes by one, the first node becomes the last one
-void	rotate_pnlist(t_pnlist **a)
+void	rotate_pnlist(t_pnlist **lst)
 {
-	*a = (*a)->next;
+	*lst = (*lst)->next;
 }
 
 // Reverse rotate all nodes by one, the last node becomes the first one
-void	revrotate_pnlist(t_pnlist **a)
+void	revrotate_pnlist(t_pnlist **lst)
 {
-	*a = (*a)->prev;
+	*lst = (*lst)->prev;
 }
 
 // Swap the first 2 nodes at the top of list (top == head)
-t_pnlist	*swap2top_pnlist(t_pnlist *a)
+// Do nothing if there is only one or no elements
+void	swap2top_pnlist(t_pnlist **lst)
 {
 	t_pnlist	*tmp;
 
-	if (a == NULL || a->next == NULL)
-		return (a);
-	tmp = a->next;
-	a->next = tmp->next;
-	(tmp->next)->prev = a;
-	tmp->next = a;
-	tmp->prev = a->prev;
-	(a->prev)->next = tmp;
-	a->prev = tmp;
-	return (tmp);
+	if ((*lst) != NULL && (*lst)->next != NULL)
+	{
+		tmp = (*lst)->next;
+		(*lst)->next = tmp->next;
+		(tmp->next)->prev = *lst;
+		tmp->next = *lst;
+		tmp->prev = (*lst)->prev;
+		((*lst)->prev)->next = tmp;
+		(*lst)->prev = tmp;
+	}
 }

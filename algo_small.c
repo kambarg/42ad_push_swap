@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:53:36 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 07:37:01 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 07:42:59 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ void	list5_split(t_pnlist **a, t_pnlist **b, int ind)
 {
 	if (((*a)->next)->index == ind)
 	{
-		*a = swap2top_pnlist(*a);
+		swap2top_pnlist(a);
 		write(1, "sa\n", 3);
 	}
 	else if ((((*a)->next)->next)->index == ind)
