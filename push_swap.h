@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:54:27 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 07:13:07 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 07:34:05 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,8 @@ t_pnlist			*del_node(t_pnlist *lst);
 t_pnlist			*fill_pnlist(unsigned long pcount, char *paramss[]);
 void				clear_pnlist(t_pnlist **lst);
 void				pusha2b_pnlist(t_pnlist **a, t_pnlist **b);
-t_pnlist			*rotate_pnlist(t_pnlist *a);
-t_pnlist			*revrotate_pnlist(t_pnlist *a);
+void				rotate_pnlist(t_pnlist **a);
+void				revrotate_pnlist(t_pnlist **a);
 t_pnlist			*swap2top_pnlist(t_pnlist *a);
 bool				is_sorted_list(t_pnlist *lst, unsigned long count);
 void				reindex_pnlist(unsigned long size, t_pnlist *a);

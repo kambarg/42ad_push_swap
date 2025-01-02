@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 18:48:47 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 07:10:52 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 07:35:20 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,15 +36,15 @@ void	pusha2b_pnlist(t_pnlist **a, t_pnlist **b)
 }
 
 // Rotate all nodes by one, the first node becomes the last one
-t_pnlist	*rotate_pnlist(t_pnlist *a)
+void	rotate_pnlist(t_pnlist **a)
 {
-	return (a->next);
+	*a = (*a)->next;
 }
 
 // Reverse rotate all nodes by one, the last node becomes the first one
-t_pnlist	*revrotate_pnlist(t_pnlist *a)
+void	revrotate_pnlist(t_pnlist **a)
 {
-	return (a->prev);
+	*a = (*a)->prev;
 }
 
 // Swap the first 2 nodes at the top of list (top == head)

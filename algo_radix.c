@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:53:23 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/28 16:53:52 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 07:36:15 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ int	rs_split(t_pnlist **a, t_pnlist **b, int bit, unsigned long num)
 				write(1, "pb\n", 3);
 				save--;
 			}
-			*a = rotate_pnlist(*a);
+			rotate_pnlist(a);
 			write(1, "ra\n", 3);
 		}
 		else
