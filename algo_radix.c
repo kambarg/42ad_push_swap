@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:53:23 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 07:36:15 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 08:01:12 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,17 @@
 
 // Bubble sort to check if the list is already sorted, comlexity O(n)
 // true = 1, false = 0
-bool	is_sorted_list(t_pnlist *list, unsigned long num)
+int	is_sorted_list(t_pnlist *lst, unsigned long size)
 {
-	bool	is_sorted;
+	int	is_sorted;
 
-	is_sorted = true;
-	while (num > 1)
+	is_sorted = 1;
+	while (size > 1)
 	{
-		if ((list->content) > ((list->next)->content))
-			is_sorted = false;
-		list = list->next;
-		num--;
+		if ((lst->content) > ((lst->next)->content))
+			is_sorted = 0;
+		lst = lst->next;
+		size--;
 	}
 	return (is_sorted);
 }
