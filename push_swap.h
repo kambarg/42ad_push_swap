@@ -6,18 +6,17 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:54:27 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 14:26:15 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 20:55:34 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "libft/libft.h" // Relative path to libft.h
-# include <limits.h>      // INT_MAX, INT_MIN, CHAR_BIT
-# include <stdbool.h>     // For boolean variable with values true/false <=> 1/0
-# include <stdlib.h>      // malloc, free, exit, NULL
-# include <unistd.h>      // read, write
+# include "libft/libft.h"
+# include <limits.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 typedef struct l_list
 {
