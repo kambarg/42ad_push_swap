@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 07:13:07 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 13:59:26 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,13 @@ static void	sort_pnlist(t_pnlist **a, t_pnlist **b, unsigned long size)
 
 int	push_swap(unsigned long pcount, char *params[])
 {
-	t_pnlist	*a;
-	t_pnlist	*b;
-	long		size;
+	t_pnlist		*a;
+	t_pnlist		*b;
+	unsigned long	size;
 
 	if (pcount == 0)
 		return (0);
-	if (all_integers(pcount, params) == 0)
+	if (is_all_integers(pcount, params) == 0)
 	{
 		write(2, "Error\n", 6);
 		return (1);

@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:10:39 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/01 19:54:11 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 13:59:20 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ char	**free_words(char **words, int j)
 	return (NULL);
 }
 
-int	all_integers(unsigned long pcount, char *params[])
+int	is_all_integers(unsigned long pcount, char *params[])
 {
 	unsigned long	k;
 	int				j;

@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:53:23 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 08:01:12 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 14:23:28 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,33 +29,26 @@ int	is_sorted_list(t_pnlist *lst, unsigned long size)
 	return (is_sorted);
 }
 
-// Radix sort (applied to indexes, not input nums in contents!)
+// Radix sort (applied to a->index, not to input numbers stored in a->content)
 // Step 0. Check if all elements have current bit == 0. Then no split required
 // comlexity O(n)
 // true = 1, false = 0
-bool	is_all_0(t_pnlist *list, int bit, unsigned long num)
+static int	is_all_0(t_pnlist *lst, int bit, unsigned long num)
 {
-	bool	is_0s;
-
-	is_0s = true;
 	while (num > 1)
 	{
-		if ((((list->index) >> bit) & 1) != 0)
-			is_0s = false;
-		list = list->next;
+		if ((((lst->index) >> bit) & 1) != 0)
+			return (0);
+		lst = lst->next;
 		num--;
 	}
-	return (is_0s);
+	return (1);
 }
 
-// Step 1. Sort by bit: 0 goes to list b, 1 rotates to the end of list a.
+// Step 1. Sort by bit: 0 goes to list b, 1 rotates to the end of list a
 // Skip split if all elements have current bit == 0
-// List a: 3 5 2 7
-// List b: nil
-// Res:
-// List a: 3 -> 5 -> 7
-// List b: 2
-int	rs_split(t_pnlist **a, t_pnlist **b, int bit, unsigned long num)
+// Save = # of pusha2b skipped in the end of the list
+static int	rs_split(t_pnlist **a, t_pnlist **b, int bit, unsigned long num)
 {
 	int	save;
 
@@ -84,13 +77,9 @@ int	rs_split(t_pnlist **a, t_pnlist **b, int bit, unsigned long num)
 	return (save);
 }
 
-// Step 2. Merge: push list b to list a.
-// List a: 3 -> 5 -> 7
-// List b: 2
-// Res:
-// List a: 2 -> 3 -> 5 -> 7
-// List b: nil
-void	rs_merge(t_pnlist **a, t_pnlist **b, int skip)
+// Step 2. Merge: push list b to list a
+// Skip = # of saved pusha2b to skip pushb2a
+static void	rs_merge(t_pnlist **a, t_pnlist **b, int skip)
 {
 	while (skip > 0)
 	{
@@ -106,16 +95,16 @@ void	rs_merge(t_pnlist **a, t_pnlist **b, int skip)
 
 // Step 3. Apply split - merge bit by bit to all bits from 0 to 32
 // Sizeof int in bits: sizeof(list->content) * CHAR_BIT  => 32-bit
-void	radix_sort(t_pnlist **a, t_pnlist **b, unsigned long num)
+void	radix_sort(t_pnlist **a, t_pnlist **b, unsigned long size)
 {
 	unsigned int	i;
 	int				s;
 
 	i = 0;
-	while ((is_sorted_list(*a, num) != 1) && (i < sizeof((*a)->content)
+	while ((is_sorted_list(*a, size) != 1) && (i < sizeof((*a)->content)
 			* CHAR_BIT))
 	{
-		s = rs_split(a, b, i, num);
+		s = rs_split(a, b, i, size);
 		rs_merge(a, b, s);
 		i++;
 	}

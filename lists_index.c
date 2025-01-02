@@ -6,20 +6,20 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 20:27:21 by gkambarb          #+#    #+#             */
-/*   Updated: 2024/12/30 19:52:27 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 13:52:45 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-long	count_nodes(t_pnlist *a)
+unsigned long	count_nodes(t_pnlist *lst)
 {
 	long		count;
 	t_pnlist	*cur;
 
 	count = 1;
-	cur = a;
-	while (cur != a->prev)
+	cur = lst;
+	while (cur != lst->prev)
 	{
 		count++;
 		cur = cur->next;
@@ -28,35 +28,33 @@ long	count_nodes(t_pnlist *a)
 }
 
 // edge case when list node = INT_MIN
-bool	find_int_min(t_pnlist *a)
+static int	find_int_min(t_pnlist *lst)
 {
-	bool	i;
-	long	j;
+	unsigned long	j;
 
-	i = 0;
-	j = count_nodes(a);
+	j = count_nodes(lst);
 	while (j > 0)
 	{
-		if (a->content == INT_MIN)
+		if (lst->content == INT_MIN)
 		{
-			a->index = 0;
-			i = 1;
+			lst->index = 0;
+			return (1);
 		}
-		a = a->next;
+		lst = lst->next;
 		j--;
 	}
-	return (i);
+	return (0);
 }
 
 // indexing nodes 0, 1, ... starting from the minimal input param
-void	reindex_pnlist(unsigned long size, t_pnlist *a)
+void	reindex_pnlist(unsigned long size, t_pnlist *lst)
 {
 	int				cmin;
 	int				pmin;
 	unsigned long	i;
 	unsigned long	j;
 
-	i = find_int_min(a);
+	i = find_int_min(lst);
 	cmin = INT_MAX;
 	pmin = INT_MIN;
 	while (i < size)
@@ -64,12 +62,12 @@ void	reindex_pnlist(unsigned long size, t_pnlist *a)
 		j = 0;
 		while (j < size)
 		{
-			if ((a->content <= cmin) && (a->content > pmin))
+			if ((lst->content <= cmin) && (lst->content > pmin))
 			{
-				cmin = a->content;
-				a->index = i;
+				cmin = lst->content;
+				lst->index = i;
 			}
-			a = a->next;
+			lst = lst->next;
 			j++;
 		}
 		pmin = cmin;
