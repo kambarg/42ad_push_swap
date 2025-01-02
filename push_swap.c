@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/01 19:36:20 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 07:13:07 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,8 @@ int	push_swap(unsigned long pcount, char *params[])
 	size = count_nodes(a);
 	reindex_pnlist(size, a);
 	sort_pnlist(&a, &b, size);
-	del_pnlist(&a);
-	del_pnlist(&b);
+	clear_pnlist(&a);
+	clear_pnlist(&b);
 	return (0);
 }
 

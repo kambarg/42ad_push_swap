@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:54:27 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/01 19:57:19 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 07:13:07 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,10 @@ typedef struct l_list
 char				**free_words(char **words, int j);
 int					words_count(char **a);
 int					all_integers(unsigned long pcount, char *params[]);
-t_pnlist			*pnl_new(int content, int index);
-t_pnlist			*pnl_del(t_pnlist *lst);
+t_pnlist			*new_node(int content, int index);
+t_pnlist			*del_node(t_pnlist *lst);
 t_pnlist			*fill_pnlist(unsigned long pcount, char *paramss[]);
-void				del_pnlist(t_pnlist **lst);
+void				clear_pnlist(t_pnlist **lst);
 void				pusha2b_pnlist(t_pnlist **a, t_pnlist **b);
 t_pnlist			*rotate_pnlist(t_pnlist *a);
 t_pnlist			*revrotate_pnlist(t_pnlist *a);

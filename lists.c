@@ -6,13 +6,13 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/01 20:42:31 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/02 07:13:07 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_pnlist	*pnl_new(int content, int index)
+t_pnlist	*new_node(int content, int index)
 {
 	t_pnlist	*n;
 
@@ -26,7 +26,7 @@ t_pnlist	*pnl_new(int content, int index)
 	return (n);
 }
 
-t_pnlist	*pnl_del(t_pnlist *lst)
+t_pnlist	*del_node(t_pnlist *lst)
 {
 	t_pnlist	*tmp;
 
@@ -55,7 +55,7 @@ static t_pnlist	*add_new_node(char **words, t_pnlist *head, int j)
 	t_pnlist	*new;
 
 	cur = words[j - 1];
-	new = pnl_new(ft_atoi(cur), -1);
+	new = new_node(ft_atoi(cur), -1);
 	if (head != NULL)
 	{
 		new->prev = head->prev;
@@ -93,8 +93,8 @@ t_pnlist	*fill_pnlist(unsigned long pcount, char *params[])
 }
 
 // Delete pn_list and free allocated memory
-void	del_pnlist(t_pnlist **lst)
+void	clear_pnlist(t_pnlist **lst)
 {
 	while ((*lst) != NULL)
-		*lst = pnl_del(*lst);
+		*lst = del_node(*lst);
 }
