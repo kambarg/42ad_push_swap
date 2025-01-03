@@ -27,4 +27,9 @@ valgrind  --leak-check=full --show-leak-kinds=all ./push_swap -42 56 2147483648 
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "11 56 -2147483648" 38475 -3763 1 2 3 4
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 11 56 -2147483649 233 56667 -44 -34 -65
 echo "3. Duplicates:"
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 11 56 11
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 11 56 11 -9 0
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 11 56 "11 12 34" 45
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 11 56 -7483649 233 56667 -11 0 56
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "11 56" "11 34"
 
