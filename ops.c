@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/17 18:48:47 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 07:52:01 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/03 20:41:54 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,5 +62,6 @@ void	swap2top_pnlist(t_pnlist **lst)
 		tmp->prev = (*lst)->prev;
 		((*lst)->prev)->next = tmp;
 		(*lst)->prev = tmp;
+		*lst = tmp;
 	}
 }
