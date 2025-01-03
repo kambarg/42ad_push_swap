@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:14:19 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 13:59:26 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/03 17:14:25 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,8 @@ int	push_swap(unsigned long pcount, char *params[])
 		return (1);
 	}
 	a = fill_pnlist(pcount, params);
+	if (a == NULL)
+		return (0);
 	if (is_there_duplicates(a))
 	{
 		write(2, "Error\n", 6);
