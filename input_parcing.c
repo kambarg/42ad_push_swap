@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:10:39 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 13:59:20 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/03 21:27:10 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,12 +67,12 @@ int	is_all_integers(unsigned long pcount, char *params[])
 		words = ft_split(params[k], ' ');
 		while (words[j] != NULL)
 		{
-			if (is_num(words[j]) == 0)
+			if (is_num(words[j]) == 0 || ft_atoi(words[j]) > INT_MAX
+				|| ft_atoi(words[j]) < INT_MIN)
+			{
+				free_words(words, words_count(words));
 				return (0);
-			else if (ft_atoi(words[j]) > INT_MAX)
-				return (0);
-			else if (ft_atoi(words[j]) < INT_MIN)
-				return (0);
+			}
 			j++;
 		}
 		free_words(words, words_count(words));
