@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:53:36 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 14:28:31 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/03 19:40:52 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,8 +38,8 @@ static void	list5_split(t_pnlist **a, t_pnlist **b, int ind)
 {
 	if (((*a)->next)->index == ind)
 	{
-		swap2top_pnlist(a);
-		write(1, "sa\n", 3);
+		rotate_pnlist(a);
+		write(1, "ra\n", 3);
 	}
 	else if ((((*a)->next)->next)->index == ind)
 	{
@@ -64,7 +64,7 @@ static void	list5_split(t_pnlist **a, t_pnlist **b, int ind)
 
 void	list5_sort(t_pnlist **a, t_pnlist **b, unsigned long size)
 {
-	if (size != 5 || is_sorted_list(*a, size) == 1)
+	if (is_sorted_list(*a, size) == 1)
 		return ;
 	list5_split(a, b, 0);
 	list5_split(a, b, 1);
