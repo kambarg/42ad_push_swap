@@ -1,22 +1,37 @@
 #!/bin/bash
 echo "This script runs test cases for push_swap project"
 echo
-echo "No parameters passed"
+echo "0. No parameters passed"
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap ; echo $?
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "" ; echo $? 
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "" "" ; echo $?
 echo
-echo "One parameter passed"
+echo "1. One parameter passed"
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 42; echo $?
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "42" ; echo $? 
 echo
-echo "Two parameters passed"
+echo "2. Two parameters passed"
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 42 71; echo $?
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 71 42; echo $? 
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "-2435246 3455" ; echo $? 
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "24355 -785" ; echo $? 
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "-3274" "-374" ; echo $?
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "-33468" "-328647852" ; echo $?
+echo "3. Three parameters passed"
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 42 7 34; echo $?
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "71 42 -45"; echo $? 
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "-2435246 3455" "23"; echo $? 
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "24355" "0 -785" ; echo $? 
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "-3274" 2 5; echo $?
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 99 "-33468" 33; echo $?
+echo
+echo "4. Five parameters passed"
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 42 7 34 -444 566; echo $?
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "71 42 -45 0 23"; echo $? 
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "-2435246 3455" "23 34 65"; echo $? 
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 2 24355 "77 0 -785" ; echo $? 
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "-3274" 2 5 78 -99; echo $?
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 99 "34 -33468" 0 33; echo $?
 echo
 echo "Pass invalid input parameters"
 echo "1. Non-integer parameter:"
@@ -44,4 +59,27 @@ valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 11 56 11 -9 0
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 11 56 "11 12 34" 45
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 11 56 -7483649 233 56667 -11 0 56
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "11 56" "11 34"
+echo
+echo "Check correct sort"
+echo "1. Pass correct 3 nums:"
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 11 56 -45
+ARG="11 56 -45"; ./push_swap $ARG | ./checker_linux $ARG
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap -9 0 15
+ARG="-9 0 15"; ./push_swap $ARG | ./checker_linux $ARG
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 111 56 -11
+ARG="111 56 -11"; ./push_swap $ARG | ./checker_linux $ARG
+echo
+echo "2. Pass correct 5 nums:"
+ARG="11 56 121 9747 32864"; ./push_swap $ARG | ./checker_linux $ARG
+ARG="11 56 121 9747 32864"; ./push_swap $ARG | wc -l
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 11 56 121 9747 32864
+ARG="3535 -11 -56 -121 -9747"; ./push_swap $ARG | ./checker_linux $ARG
+ARG="3535 -11 -56 -121 -9747"; ./push_swap $ARG | wc -l
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 3535 -11 -56 -121 -9747
+ARG="-3535 11 56 -121 0"; ./push_swap $ARG | ./checker_linux $ARG
+ARG="-3535 11 56 -121 0"; ./push_swap $ARG | wc -l
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap -3535 11 56 -121 0
+echo
+echo "3. Pass correct random 100 nums - to be 1000 ops in avarage" 
+echo "3. Pass correct random 500 nums - to be 6700 ops in avarage" 
 
