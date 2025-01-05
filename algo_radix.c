@@ -6,14 +6,12 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/27 01:53:23 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 14:23:28 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/05 10:35:05 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-// Bubble sort to check if the list is already sorted, comlexity O(n)
-// true = 1, false = 0
 int	is_sorted_list(t_pnlist *lst, unsigned long size)
 {
 	int	is_sorted;
@@ -29,10 +27,6 @@ int	is_sorted_list(t_pnlist *lst, unsigned long size)
 	return (is_sorted);
 }
 
-// Radix sort (applied to a->index, not to input numbers stored in a->content)
-// Step 0. Check if all elements have current bit == 0. Then no split required
-// comlexity O(n)
-// true = 1, false = 0
 static int	is_all_0(t_pnlist *lst, int bit, unsigned long num)
 {
 	while (num > 1)
@@ -45,9 +39,6 @@ static int	is_all_0(t_pnlist *lst, int bit, unsigned long num)
 	return (1);
 }
 
-// Step 1. Sort by bit: 0 goes to list b, 1 rotates to the end of list a
-// Skip split if all elements have current bit == 0
-// Save = # of pusha2b skipped in the end of the list
 static int	rs_split(t_pnlist **a, t_pnlist **b, int bit, unsigned long num)
 {
 	int	save;
@@ -77,8 +68,6 @@ static int	rs_split(t_pnlist **a, t_pnlist **b, int bit, unsigned long num)
 	return (save);
 }
 
-// Step 2. Merge: push list b to list a
-// Skip = # of saved pusha2b to skip pushb2a
 static void	rs_merge(t_pnlist **a, t_pnlist **b, int skip)
 {
 	while (skip > 0)
@@ -93,8 +82,6 @@ static void	rs_merge(t_pnlist **a, t_pnlist **b, int skip)
 	}
 }
 
-// Step 3. Apply split - merge bit by bit to all bits from 0 to 32
-// Sizeof int in bits: sizeof(list->content) * CHAR_BIT  => 32-bit
 void	radix_sort(t_pnlist **a, t_pnlist **b, unsigned long size)
 {
 	unsigned int	i;
