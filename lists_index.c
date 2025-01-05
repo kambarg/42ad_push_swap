@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 20:27:21 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 13:52:45 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/05 10:49:26 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ unsigned long	count_nodes(t_pnlist *lst)
 	return (count);
 }
 
-// edge case when list node = INT_MIN
 static int	find_int_min(t_pnlist *lst)
 {
 	unsigned long	j;
@@ -46,7 +45,6 @@ static int	find_int_min(t_pnlist *lst)
 	return (0);
 }
 
-// indexing nodes 0, 1, ... starting from the minimal input param
 void	reindex_pnlist(unsigned long size, t_pnlist *lst)
 {
 	int				cmin;
