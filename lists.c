@@ -6,7 +6,7 @@
 /*   By: gkambarb <gkambarb@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 16:12:30 by gkambarb          #+#    #+#             */
-/*   Updated: 2025/01/02 07:13:07 by gkambarb         ###   ########.fr       */
+/*   Updated: 2025/01/05 10:53:12 by gkambarb         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,6 @@ static t_pnlist	*add_new_node(char **words, t_pnlist *head, int j)
 	return (new);
 }
 
-// Fill pn_list with input parameters starting from the last param
 t_pnlist	*fill_pnlist(unsigned long pcount, char *params[])
 {
 	t_pnlist	*head;
@@ -92,7 +91,6 @@ t_pnlist	*fill_pnlist(unsigned long pcount, char *params[])
 	return (head);
 }
 
-// Delete pn_list and free allocated memory
 void	clear_pnlist(t_pnlist **lst)
 {
 	while ((*lst) != NULL)
