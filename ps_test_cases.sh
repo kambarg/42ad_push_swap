@@ -6,6 +6,18 @@ valgrind  --leak-check=full --show-leak-kinds=all ./push_swap ; echo $?
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "" ; echo $? 
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "" "" ; echo $?
 echo
+echo "One parameter passed"
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 42; echo $?
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "42" ; echo $? 
+echo
+echo "Two parameters passed"
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 42 71; echo $?
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 71 42; echo $? 
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "-2435246 3455" ; echo $? 
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "24355 -785" ; echo $? 
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "-3274" "-374" ; echo $?
+valgrind  --leak-check=full --show-leak-kinds=all ./push_swap "-33468" "-328647852" ; echo $?
+echo
 echo "Pass invalid input parameters"
 echo "1. Non-integer parameter:"
 valgrind  --leak-check=full --show-leak-kinds=all ./push_swap 14473a 38 -93
