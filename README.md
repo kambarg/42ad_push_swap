@@ -1,5 +1,14 @@
 # push_swap
-My draft version of the push_swap project for 42ad.
+
+This is my version of the push_swap project for 42 Abu Dhabi.
+
+## Introduction
+
+push_swap is a project in the 42 curriculum. The goal is a program that sorts integers using only two stacks and a small set of operations, and prints those operations. You can find the project description here [push_swap](push_swap.pdf). The subject is precise about error handling and about how many operations are acceptable for 3, 5, and 100 or 500 numbers, and less precise about which sorting method to use. I implemented it based on my own interpretation: a short manual sort for 3 and 5 numbers, and an indexed radix sort for everything else. Some of the usual optimizations are left out on purpose.
+
+This project taught me a lot about linked lists, memory, and how to keep a sorting program inside the operation limits. The `final` branch was the latest line of work, and it is now merged into `main`. The `main` branch contains the version I am currently satisfied with. The code could still use more refactoring, and I have paused there for now. I am happy to share it openly — feel free to open an issue if something should be reconsidered.
+
+---
 
 **The following notes explain my code structure**
 
@@ -91,45 +100,61 @@ Delete list a and free allocated memory.
 clear_pnlist(&a);
 ```
 
-Git Quick Start Guide 
----------------------
+---
 
-My GitHub repository has the main branch as the default, and it is the base. I will push the code in the main only after collaborators evaluate it. Evaluations, aka 'pull requests, ' in GitHub are created in branches other than main.
+## Quick Start Guide for Collaborators
 
-Create your local copy of my git repository:
+`main` is the default branch. It now contains the work that was on `final`. Further changes still go through another branch and a pull request. Direct merging to `main` stays blocked on purpose.
+
+**Clone the repository:**
+
+```bash
+git clone https://github.com/kambarg/42ad_push_swap.git
 ```
-git clone https://github.com/kambarg/push_swap.git
-```
-Get updates from the GitHub to your local copy if there are any:
-```
+
+**Pull the latest updates:**
+
+```bash
 git pull
 ```
-Change branch:
+
+**Switch to a branch:**
+
+```bash
+git checkout <branch-name>
 ```
-git checkout <branch name>
+
+**Add your changes:**
+
+```bash
+git add <file-name>
 ```
-Add your code:
-```
-git add <file name>
-```
-Commit: 
-```
+
+**Commit your changes:**
+
+```bash
 git commit -m '<commit message>'
 ```
-**!!! Before git push setup correct user name!!!**
 
-Setup user name:
-```
+> ⚠️ **Before pushing, please ensure your Git user name is correctly set!**
+
+**Set up your Git user name:**
+
+```bash
 git config --global --edit
 git config -l
 ```
-Push to branch:
-```
-git push origin <branch name>
-```
-**!!! Currently merging to the main is blocked purposely!!!**
 
-Merge branch to main:
+**Push your changes:**
+
+```bash
+git push origin <branch-name>
 ```
-squash and merge
+
+> 🚫 **Note: Direct merging to `main` is intentionally blocked.**
+
+**To merge a branch into `main`, use:**
+
+```bash
+Squash and merge
 ```
